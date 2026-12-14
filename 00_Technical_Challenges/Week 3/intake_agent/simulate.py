@@ -38,6 +38,7 @@ from .llm import CHAT_MODEL, get_llm  # noqa: E402
 from .record import RECORDS_DIR  # noqa: E402
 from .runs import events as run_events  # noqa: E402
 from .runs import manifest as run_manifest  # noqa: E402
+from .runs import transcript as run_transcript  # noqa: E402
 from .main import print_debug, run_turn, saved_messages, saved_values, tracing_status  # noqa: E402
 from .record import format_record, get_intake_record  # noqa: E402
 
@@ -135,6 +136,7 @@ def simulate(graph, child_id: str, opening: str, max_turns: int, debug: bool,
         if (OUT_DIR / f"{thread_id}.log").exists():
             shutil.copyfile(OUT_DIR / f"{thread_id}.log", run_manifest.run_dir(run_id) / "raw.log")
     run_manifest.finish_manifest(run_id, end_status, turns)
+    run_transcript.write_transcript(run_id)
     print(f"Run files saved to {run_manifest.run_dir(run_id)}")
 
 
