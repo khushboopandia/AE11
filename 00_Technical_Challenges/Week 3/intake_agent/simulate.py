@@ -155,7 +155,7 @@ def _simulate_turns(graph, llm, thread_id: str, child_id: str, opening: str, max
     transcript: list[tuple[str, str]] = []
     OUT_DIR.mkdir(exist_ok=True)
     log_path = OUT_DIR / f"{thread_id}.log"
-    log_path.write_text(f"Simulated intake {thread_id} (child: {child_id})\nPersona: {PERSONA_DIR / (child_id + '.md')}\n")
+    log_path.write_text(f"Simulated intake {thread_id} (child: {child_id})\nPersona: {(PERSONA_DIR / (child_id + '.md')).relative_to(ROOT).as_posix()}\n")
     warn_handler = logging.FileHandler(log_path)  # agent warnings (such as a Summary shrink) go into the run log too
     warn_handler.setLevel(logging.WARNING)
     warn_handler.setFormatter(logging.Formatter("[warning] %(name)s: %(message)s"))
