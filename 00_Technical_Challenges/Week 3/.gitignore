@@ -1,0 +1,6 @@
+# Runtime data for the intake agent: rebuilt locally, never committed.
+state_db/
+qdrant_storage/
+
+# The repo-wide .gitignore ignores *.log; the simulator's raw log in each run folder is data we keep.
+!runs/*/raw.log

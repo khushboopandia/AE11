@@ -30,8 +30,14 @@ load_dotenv(ROOT / ".env")
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage  # noqa: E402
 
+import shutil  # noqa: E402
+
+from .corpus import EMBEDDING_MODEL  # noqa: E402
 from .graph import build_agent_graph  # noqa: E402
-from .llm import get_llm  # noqa: E402
+from .llm import CHAT_MODEL, get_llm  # noqa: E402
+from .record import RECORDS_DIR  # noqa: E402
+from .runs import events as run_events  # noqa: E402
+from .runs import manifest as run_manifest  # noqa: E402
 from .main import print_debug, run_turn, saved_messages, saved_values, tracing_status  # noqa: E402
 from .record import format_record, get_intake_record  # noqa: E402
 
@@ -106,10 +112,41 @@ def format_state(v: dict) -> str:
     return "\n".join(out)
 
 
-def simulate(graph, child_id: str, opening: str, max_turns: int, debug: bool) -> None:
+def simulate(graph, child_id: str, opening: str, max_turns: int, debug: bool,
+             input_number: int | None = None, split: str = "unassigned", notes: str = "") -> None:
     thread_id = f"sim-{uuid.uuid4().hex[:8]}"
     print(f"Simulated intake on thread {thread_id} (child: {child_id}, up to {max_turns} turns)")
     llm = get_llm()
+    # Structured run files (tooling only): runs/<run_id>/manifest.json and events.jsonl, written as the run goes.
+    run_id = run_manifest.new_run_id(child_id, str(input_number) if input_number is not None else "X")
+    run_manifest.start_manifest(
+        run_id=run_id, child=child_id, input_number=input_number, thread_id=thread_id, max_turns=max_turns,
+        agent_model=CHAT_MODEL, caregiver_model=llm.model_name, embedding_model=EMBEDDING_MODEL,
+        persona_path=PERSONA_DIR / f"{child_id}.md", record_path=RECORDS_DIR / f"{child_id}.json",
+        split=split, notes=notes)
+    events_path = run_manifest.run_dir(run_id) / "events.jsonl"
+    print(f"Run id: {run_id}")
+    try:
+        end_status, turns = _simulate_turns(graph, llm, thread_id, child_id, opening, max_turns, debug, events_path)
+    except BaseException:
+        run_manifest.finish_manifest(run_id, "Crashed", _turns_logged(events_path))
+        raise
+    finally:  # the raw log is copied even after a crash
+        if (OUT_DIR / f"{thread_id}.log").exists():
+            shutil.copyfile(OUT_DIR / f"{thread_id}.log", run_manifest.run_dir(run_id) / "raw.log")
+    run_manifest.finish_manifest(run_id, end_status, turns)
+    print(f"Run files saved to {run_manifest.run_dir(run_id)}")
+
+
+def _turns_logged(events_path: Path) -> int:
+    return sum(e["type"] == "turn" for e in run_events.read_events(events_path)) if events_path.exists() else 0
+
+
+def _simulate_turns(graph, llm, thread_id: str, child_id: str, opening: str, max_turns: int, debug: bool,
+                    events_path: Path) -> tuple[str, int]:
+    """The simulation loop. Returns the manifest end status (Completed, Stopped or MaxTurns) and the turn count."""
+    snapshot = run_events.EMPTY_SNAPSHOT
+    end_status, turn = "MaxTurns", 0
     # From the simulated caregiver's side: the agent is the "human", the caregiver's own lines are "assistant".
     seen = [SystemMessage(content=CAREGIVER_PROMPT.format(persona=load_persona(child_id))),
             AIMessage(content=opening)]
@@ -130,14 +167,19 @@ def simulate(graph, child_id: str, opening: str, max_turns: int, debug: bool) ->
         status = values.get("status")
         with log_path.open("a") as f:  # written every turn, so a crash keeps what happened so far
             f.write(f"\n{'=' * 78}\n[turn {turn}]\ncaregiver: {text}\n\nagent: {reply}\n\n--- state after turn {turn} ---\n{format_state(values)}\n")
+        new_snapshot = run_events.snapshot_from_values(values)
+        run_events.append_events(events_path, run_events.diff_events(snapshot, new_snapshot, turn, text, reply))
+        snapshot = new_snapshot
         if status in ("Completed", "Stopped"):
             print(f"\nIntake ended with status: {status}")
+            end_status = status
             break
         seen.append(HumanMessage(content=reply))
         text = str(llm.invoke(seen, config={"run_name": "simulated_caregiver", "tags": ["simulator"]}).content).strip()
         seen.append(AIMessage(content=text))
     else:
         print(f"\nStopped after {max_turns} turns (intake not finished).")
+    run_events.append_events(events_path, [run_events.end_event(turn, end_status)])
 
     if not debug:  # with --debug the state was already printed after every turn
         print_debug(graph, thread_id)
@@ -148,6 +190,7 @@ def simulate(graph, child_id: str, opening: str, max_turns: int, debug: bool) ->
     out.write_text("\n".join(lines))
     logging.getLogger("intake_agent").removeHandler(warn_handler)
     print(f"\nTranscript saved to {out}\nFull log (state after every turn) saved to {log_path}")
+    return end_status, turn
 
 
 def main() -> int:
@@ -157,6 +200,9 @@ def main() -> int:
     parser.add_argument("--opening", help="the caregiver's first message, instead of --input")
     parser.add_argument("--max-turns", type=int, default=30)
     parser.add_argument("--debug", action="store_true", help="print the summary and plan after every turn")
+    parser.add_argument("--split", choices=["dev", "heldout", "unassigned"], default="unassigned",
+                        help="which set this run belongs to (recorded in the run manifest)")
+    parser.add_argument("--notes", default="", help="free-text note recorded in the run manifest")
     args = parser.parse_args()
 
     if not os.environ.get("OPENAI_API_KEY"):
@@ -164,7 +210,8 @@ def main() -> int:
         return 2
     print(tracing_status())
     os.makedirs("state_db", exist_ok=True)
-    simulate(build_agent_graph(), args.child, args.opening or load_input(args.input), args.max_turns, args.debug)
+    simulate(build_agent_graph(), args.child, args.opening or load_input(args.input), args.max_turns, args.debug,
+             input_number=None if args.opening else args.input, split=args.split, notes=args.notes)
     return 0
 
 
