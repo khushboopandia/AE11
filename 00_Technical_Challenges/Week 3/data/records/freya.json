@@ -1,0 +1,110 @@
+{
+  "child": {
+    "first_name": "Freya",
+    "last_name": "Berg",
+    "date_of_birth": "2012-08-15",
+    "gender": "female",
+    "pronouns": "she/her",
+    "school_name": "Lincoln Middle School",
+    "grade_year": "grade_7",
+    "primary_language": "English",
+    "other_languages": "German (basic, spoken at home with extended family)"
+  },
+  "developmental_history": {
+    "age_started_walking": "12_15_months",
+    "age_started_talking": "18_24_months",
+    "age_toilet_trained": "2_3_years",
+    "motor_skills_assessment": "on_track_for_age",
+    "communication_skills_assessment": "on_track_for_age",
+    "social_skills_assessment": "on_track_for_age",
+    "has_special_needs_diagnosis": false,
+    "special_needs_details": "",
+    "other_developmental_concerns": "Parents report consistent impulsivity and disorganization noticed as early as kindergarten; the pattern has remained stable over time rather than worsening or improving, but has become more consequential as schoolwork demands increase."
+  },
+  "family_background": {
+    "family_structure": "nuclear_family",
+    "number_of_siblings": 1,
+    "birth_order": "oldest_child",
+    "home_environment": "Two-parent household with both biological parents present; stable home with established routines for extracurricular activities like piano and martial arts.",
+    "cultural_religious_background": "German-American heritage; family is largely secular with occasional participation in cultural traditions.",
+    "additional_family_information": "There is a family history of a neurological condition on the paternal side, which previously prompted consultations with a geneticist and pediatric neurologist, including an EEG, to rule out a neurological cause for Freya's symptoms."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Matthias",
+      "last_name": "Berg",
+      "age": 44,
+      "lives_with_child": true
+    },
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Greta",
+      "last_name": "Berg",
+      "age": 42,
+      "lives_with_child": true
+    },
+    {
+      "relationship_to_child": "sibling",
+      "first_name": "Lukas",
+      "last_name": "Berg",
+      "age": 9,
+      "lives_with_child": true
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "None",
+    "allergies": "None known",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None",
+    "family_medical_history": "Family history of a neurological condition on the paternal side; prompted prior genetic and neurology evaluations for Freya.",
+    "additional_medical_notes": "EEG was performed during a prior neurology workup and results came back unremarkable/normal."
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "Pediatrics",
+      "provider": {
+        "name": "Dr. Susan Whitfield",
+        "practice_name": "Lakeview Pediatric Associates",
+        "phone_number": "(555) 214-7788",
+        "email": "swhitfield@lakeviewpeds.com",
+        "specialty_label": "General Pediatrics"
+      }
+    },
+    {
+      "role": "specialty",
+      "specialty_type": "Medical Genetics",
+      "provider": {
+        "name": "Dr. Rajiv Mehta",
+        "practice_name": "Regional Genetics Center",
+        "phone_number": "(555) 330-9912",
+        "email": "rmehta@regionalgenetics.org",
+        "specialty_label": "Clinical Geneticist"
+      }
+    },
+    {
+      "role": "specialty",
+      "specialty_type": "Pediatric Neurology",
+      "provider": {
+        "name": "Dr. Elena Castillo",
+        "practice_name": "Children's Neurology Specialists",
+        "phone_number": "(555) 487-6623",
+        "email": "ecastillo@childneuro.com",
+        "specialty_label": "Pediatric Neurologist"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "attention_or_focus_difficulties",
+      "behavioral_issues",
+      "learning_challenges",
+      "other"
+    ],
+    "additional_information": "Primary concerns center on impulsivity, forgetfulness, losing materials, and an inability to plan ahead for multi-step or long-term tasks, despite clear understanding of academic content when tested directly. Symptoms are notably better in structured, instructor-led settings (piano, martial arts) and worse during unstructured time (chores, free afternoons). Pattern has been consistent since kindergarten; prior genetic and neurology workup (including EEG) was unremarkable. Family is seeking clarity on an underlying diagnosis (e.g., ADHD or executive functioning disorder) to guide appropriate support for seventh grade.",
+    "is_emergency_or_crisis": false
+  }
+}

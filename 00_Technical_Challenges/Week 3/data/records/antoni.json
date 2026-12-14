@@ -1,0 +1,98 @@
+{
+  "child": {
+    "first_name": "Antoni",
+    "last_name": "Wójcik",
+    "date_of_birth": "2015-06-02",
+    "gender": "male",
+    "pronouns": "he/him",
+    "school_name": "Maplewood Elementary School",
+    "grade_year": "grade_3",
+    "primary_language": "English",
+    "other_languages": "Polish"
+  },
+  "developmental_history": {
+    "age_started_walking": "12_15_months",
+    "age_started_talking": "18_24_months",
+    "age_toilet_trained": "3_4_years",
+    "motor_skills_assessment": "some_challenges",
+    "communication_skills_assessment": "on_track_for_age",
+    "social_skills_assessment": "some_challenges",
+    "has_special_needs_diagnosis": true,
+    "special_needs_details": "Evaluated for sensory processing issues at age 5 and received occupational therapy through early intervention; no formal reassessment has been done since then, and current status is unclear.",
+    "other_developmental_concerns": "Longstanding aversion to clothing tags and recent sensitivity to loud noises, including covering ears during school fire drills. Teacher reports he appears anxious and overwhelmed in the classroom, though caregiver attributes this to him being a 'picky, sensitive kid.'"
+  },
+  "family_background": {
+    "family_structure": "nuclear_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Household routines are frequently disrupted due to the father's struggles with alcohol use, making it difficult to maintain consistent schedules, appointments, and follow-through on prior recommendations.",
+    "cultural_religious_background": "Polish heritage; family background is nominally Catholic.",
+    "additional_family_information": "Father (Dominik) has an ongoing struggle with alcohol use, which has contributed to unpredictability at home. Mother works full-time in logistics with limited flexibility for scheduling appointments."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Katarzyna",
+      "last_name": "Wójcik",
+      "age": 36,
+      "lives_with_child": true
+    },
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Dominik",
+      "last_name": "Wójcik",
+      "age": 39,
+      "lives_with_child": true
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": true,
+    "current_medications": "None currently",
+    "allergies": "No known allergies",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "Father has a history of alcohol use disorder; no other significant family medical history reported.",
+    "additional_medical_notes": "Underwent sensory processing evaluation and received occupational therapy around age 5; records from that evaluation have not been revisited or updated since."
+  },
+  "diagnosed_conditions": [
+    {
+      "condition_name": "Sensory Processing Disorder (early childhood evaluation)",
+      "when_diagnosed": "Age 5",
+      "medications": "None",
+      "status": "active_current"
+    }
+  ],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "pediatrics",
+      "provider": {
+        "name": "Dr. Emily Chen",
+        "practice_name": "Riverside Pediatrics",
+        "phone_number": "555-213-4487",
+        "email": "echen@riversidepediatrics.example",
+        "specialty_label": "Pediatrician"
+      }
+    },
+    {
+      "role": "specialty",
+      "specialty_type": "occupational_therapy",
+      "provider": {
+        "name": "Sarah Thompson, OTR/L",
+        "practice_name": "Bright Start Therapy Services",
+        "phone_number": "555-908-2276",
+        "email": "sthompson@brightstarttherapy.example",
+        "specialty_label": "Occupational Therapist (early intervention, age 5)"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "anxiety_or_worry",
+      "routine_assessment",
+      "other"
+    ],
+    "additional_information": "Referral initiated by pediatrician after developmental concerns noted at annual checkup. Teacher reports Antoni appears anxious and overwhelmed in the classroom, contrasting with caregiver's view that he is simply 'picky and sensitive.' Longstanding sensory sensitivities (tags, loud noises/fire drills) noted but minimized by caregiver. Home environment is inconsistent due to father's alcohol use, which has made it difficult to follow up on prior sensory evaluation and maintain routines or appointments. Caregiver's primary goal is to obtain a current baseline assessment for future comparison, and scheduling flexibility is limited due to her full-time job.",
+    "is_emergency_or_crisis": false
+  }
+}

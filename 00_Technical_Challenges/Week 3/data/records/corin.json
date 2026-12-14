@@ -1,0 +1,64 @@
+{
+  "child": {
+    "first_name": "Corin",
+    "last_name": "Whitfield",
+    "date_of_birth": "2017-02-14",
+    "gender": "male",
+    "pronouns": "he/him",
+    "school_name": "Maplewood Elementary School",
+    "grade_year": "grade_3",
+    "primary_language": "English",
+    "other_languages": ""
+  },
+  "developmental_history": {
+    "age_started_walking": "12_15_months",
+    "age_started_talking": "18_24_months",
+    "age_toilet_trained": "3_4_years",
+    "motor_skills_assessment": "on_track_for_age",
+    "communication_skills_assessment": "some_challenges",
+    "social_skills_assessment": "on_track_for_age",
+    "has_special_needs_diagnosis": false,
+    "special_needs_details": "",
+    "other_developmental_concerns": "School has reported ongoing difficulty with phonics-based reading and written expression; Corin is pulled for small-group reading intervention several times a week. Pediatrician has been monitoring reading progress for the past two school years."
+  },
+  "family_background": {
+    "family_structure": "grandparent_led_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Stable, nurturing home with grandmother as primary caregiver. Corin enjoys audiobooks and helping in the garden; described as a happy, well-adjusted kid at home.",
+    "cultural_religious_background": "Non-denominational Christian household",
+    "additional_family_information": "Grandmother has full legal guardianship and has raised Corin since he was a toddler. A younger cousin's advanced reading ability (already reading chapter books) highlighted the gap in Corin's reading skills for the family."
+  },
+  "support_network_members": [
+    {"relationship_to_child": "grandparent", "first_name": "Margaret", "last_name": "Whitfield", "age": 64, "lives_with_child": true},
+    {"relationship_to_child": "cousin", "first_name": "Ava", "last_name": "Lambert", "age": 8, "lives_with_child": false}
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "None",
+    "allergies": "None known",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "No significant family medical history reported by caregiver.",
+    "additional_medical_notes": ""
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "pediatrics",
+      "provider": {
+        "name": "Dr. Elena Alvarez",
+        "practice_name": "Sunrise Pediatric Associates",
+        "phone_number": "(555) 482-9310",
+        "email": "ealvarez@sunrisepeds.com",
+        "specialty_label": "Pediatrician"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": ["learning_challenges"],
+    "additional_information": "Primary concern is reading and spelling delays — difficulty sounding out words and completing written work, requiring pull-out one-on-one support at school. Comparison to a younger cousin who is already reading chapter books prompted the referral. No behavioral or social concerns; Corin is described as social, well-mannered, and happy at home.",
+    "is_emergency_or_crisis": false
+  }
+}

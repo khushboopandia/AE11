@@ -1,0 +1,73 @@
+{
+  "child": {
+    "first_name": "Samir",
+    "last_name": "Haddad",
+    "date_of_birth": "2023-02-10",
+    "gender": "male",
+    "pronouns": "he/him",
+    "school_name": "Little Sprouts Daycare",
+    "grade_year": "",
+    "primary_language": "English",
+    "other_languages": ""
+  },
+  "developmental_history": {
+    "age_started_walking": "12_15_months",
+    "age_started_talking": "18_24_months",
+    "age_toilet_trained": "not_yet_started",
+    "motor_skills_assessment": "some_challenges",
+    "communication_skills_assessment": "on_track_for_age",
+    "social_skills_assessment": "some_challenges",
+    "has_special_needs_diagnosis": false,
+    "special_needs_details": "",
+    "other_developmental_concerns": "Daycare staff report Samir cannot feed himself with a spoon, has meltdowns during diaper changes, and wanders toward exits without apparent awareness of danger. None of these behaviors occur at home, where he manages the same tasks calmly as long as his mother stays close and guides him step-by-step. The inconsistency between settings is unexplained and emerged over the last two months with no clear trigger."
+  },
+  "family_background": {
+    "family_structure": "single_parent_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Samir lives primarily with his mother in a stable, calm single-parent household where she provides close, hands-on guidance for daily tasks. He has limited and irregular contact with his father due to a conflict-heavy custody arrangement.",
+    "cultural_religious_background": "Lebanese-American family background; culturally Muslim household traditions observed on holidays.",
+    "additional_family_information": "Parents divorced approximately one year ago after a contentious separation. Custody schedule with the father is inconsistent and marked by ongoing conflict, limiting his ability to provide observations about Samir's day-to-day behavior or development."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Karim",
+      "last_name": "Haddad",
+      "age": 34,
+      "lives_with_child": false
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "",
+    "allergies": "None known",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "No significant family medical history reported by caregiver.",
+    "additional_medical_notes": ""
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "Pediatrics",
+      "provider": {
+        "name": "Dr. Lisa Monroe",
+        "practice_name": "Riverside Pediatric Associates",
+        "phone_number": "555-204-7788",
+        "email": "lmonroe@riversidepeds.example.com",
+        "specialty_label": "Pediatrician"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "behavioral_issues",
+      "response_to_trauma_or_stressful_events",
+      "other"
+    ],
+    "additional_information": "Caregiver reports that daycare teachers have observed, over the past two months, that Samir cannot feed himself with a spoon, has significant meltdowns during diaper changes, and wanders toward the classroom door without apparent awareness of danger. These behaviors reportedly do not occur at home, where he completes the same tasks calmly with his mother's close supervision and guidance. She is uncertain whether this reflects a developmental issue, a reaction to the recent divorce and ongoing custody conflict, or something else, and is seeking cognitive testing to clarify his strengths and weaknesses.",
+    "is_emergency_or_crisis": false
+  }
+}

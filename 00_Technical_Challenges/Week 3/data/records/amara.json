@@ -1,0 +1,81 @@
+{
+  "child": {
+    "first_name": "Amara",
+    "last_name": "Eze",
+    "date_of_birth": "2023-06-14",
+    "gender": "female",
+    "pronouns": "she/her",
+    "school_name": "",
+    "grade_year": "not_in_school",
+    "primary_language": "English",
+    "other_languages": ""
+  },
+  "developmental_history": {
+    "age_started_walking": "not_yet_walking",
+    "age_started_talking": "not_yet_talking",
+    "age_toilet_trained": "not_yet_started",
+    "motor_skills_assessment": "on_track_for_age",
+    "communication_skills_assessment": "some_challenges",
+    "social_skills_assessment": "significant_challenges",
+    "has_special_needs_diagnosis": false,
+    "special_needs_details": "",
+    "other_developmental_concerns": "Amara has prolonged, intense crying episodes lasting over 30 minutes that only resolve when held by her mother or her mother's partner in a quiet space. At a recent playgroup she was the only baby her age not babbling in strings of sounds or reaching toward unfamiliar adults; instead she screamed and arched away from anyone unfamiliar, including other crawling babies, despite being calm and giggly at home. These behaviors have intensified over the past two months."
+  },
+  "family_background": {
+    "family_structure": "nuclear_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Amara lives at home with her mother, Ngozi Eze, and her mother's live-in partner, Malik Carter, who has helped with daily caregiving since Amara was a few weeks old. The home is described as calm and loving, though the parents are becoming increasingly exhausted managing Amara's distress in public settings.",
+    "cultural_religious_background": "Nigerian-American family background; no specific religious practice mentioned.",
+    "additional_family_information": "Ngozi is the primary caregiver and reports that Amara behaves very differently at home versus in unfamiliar settings."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Ngozi",
+      "last_name": "Eze",
+      "age": 29,
+      "lives_with_child": true
+    },
+    {
+      "relationship_to_child": "other",
+      "first_name": "Malik",
+      "last_name": "Carter",
+      "age": 31,
+      "lives_with_child": true
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "",
+    "allergies": "None known",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "No significant family medical history reported by caregiver.",
+    "additional_medical_notes": ""
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "Pediatrics",
+      "provider": {
+        "name": "Dr. Susan Lee",
+        "practice_name": "Willowbrook Pediatric Associates",
+        "phone_number": "555-342-7781",
+        "email": "s.lee@willowbrookpeds.com",
+        "specialty_label": "Pediatrician"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "behavioral_issues",
+      "social_difficulties_or_isolation",
+      "anxiety_or_worry",
+      "other"
+    ],
+    "additional_information": "Caregiver reports that her 11-month-old daughter has intense, unprompted crying episodes lasting over 30 minutes since infancy, soothed only by being held by her mother or her mother's partner in a quiet setting. Recently, at a playgroup, Amara was notably behind peers in babbling and social reaching, and reacted to unfamiliar adults and babies by screaming and arching away, despite being calm and happy at home. These public meltdowns have worsened over the past two months, leading the caregiver to seek a professional evaluation for the first time.",
+    "is_emergency_or_crisis": false
+  }
+}

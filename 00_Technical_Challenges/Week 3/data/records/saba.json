@@ -1,0 +1,94 @@
+{
+  "child": {
+    "first_name": "Saba",
+    "last_name": "Bekele",
+    "date_of_birth": "2021-03-10",
+    "gender": "female",
+    "pronouns": "she/her",
+    "school_name": "Little Sprouts Daycare Center",
+    "grade_year": "pre_k",
+    "primary_language": "English",
+    "other_languages": "Amharic"
+  },
+  "developmental_history": {
+    "age_started_walking": "12_15_months",
+    "age_started_talking": "12_18_months",
+    "age_toilet_trained": "in_progress",
+    "motor_skills_assessment": "on_track_for_age",
+    "communication_skills_assessment": "significant_challenges",
+    "social_skills_assessment": "some_challenges",
+    "has_special_needs_diagnosis": false,
+    "special_needs_details": "",
+    "other_developmental_concerns": "Longstanding sensory sensitivities to textures and noise, picky eating, and poor sleep since infancy. Lost the few words she had around 18 months and now rarely speaks at home, though daycare staff report she speaks with peers there. Engages in risky climbing behavior (found on top of a bookshelf) and has slipped out an unlocked front door at night. Scratches and bites her own arms when overwhelmed."
+  },
+  "family_background": {
+    "family_structure": "single_parent_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Saba lives with her single father, who works extra shifts; her paternal grandfather provides weekend childcare. The home has had an unsecured front door, which has allowed Saba to wander outside at night.",
+    "cultural_religious_background": "Ethiopian heritage, Amharic-speaking family background with Ethiopian Orthodox Christian traditions.",
+    "additional_family_information": "Paternal grandfather Teshome is heavily involved in weekend caregiving while the father works additional shifts to support the household."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "parent",
+      "first_name": "Dawit",
+      "last_name": "Bekele",
+      "age": 34,
+      "lives_with_child": true
+    },
+    {
+      "relationship_to_child": "grandparent",
+      "first_name": "Teshome",
+      "last_name": "Bekele",
+      "age": 63,
+      "lives_with_child": false
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "None",
+    "allergies": "No known allergies",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "No significant known family medical history reported.",
+    "additional_medical_notes": ""
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "general_pediatrics",
+      "provider": {
+        "name": "Dr. Alemu Fikre",
+        "practice_name": "Sunrise Pediatric Associates",
+        "phone_number": "555-402-1187",
+        "email": "afikre@sunrisepeds.example.com",
+        "specialty_label": "Pediatrician"
+      }
+    },
+    {
+      "role": "specialty",
+      "specialty_type": "speech_language_therapy",
+      "provider": {
+        "name": "Rachel Simmons, CCC-SLP",
+        "practice_name": "Bright Beginnings Speech & Language Clinic",
+        "phone_number": "555-738-2290",
+        "email": "rsimmons@brightbeginningsslp.example.com",
+        "specialty_label": "Speech-Language Pathologist"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "social_difficulties_or_isolation",
+      "behavioral_issues",
+      "sleep_problems",
+      "eating_difficulties",
+      "self_harm_thoughts_or_behaviors",
+      "other"
+    ],
+    "additional_information": "Primary concerns include a loss of previously used words around 18 months with very limited speech at home (though daycare reports she speaks with peers there), sensory sensitivities to textures and noise, unsafe climbing behavior, and elopement risk due to leaving the house unsupervised at night. Referral was initiated by her speech therapist after a year of treatment due to the increasing complexity of her needs.",
+    "is_emergency_or_crisis": false
+  }
+}

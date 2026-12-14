@@ -1,0 +1,83 @@
+{
+  "child": {
+    "first_name": "Haeun",
+    "last_name": "Baek",
+    "date_of_birth": "2018-03-14",
+    "gender": "female",
+    "pronouns": "she/her",
+    "school_name": "Lincoln Elementary School",
+    "grade_year": "grade_3",
+    "primary_language": "English",
+    "other_languages": "Korean"
+  },
+  "developmental_history": {
+    "age_started_walking": "dont_remember",
+    "age_started_talking": "dont_remember",
+    "age_toilet_trained": "2_3_years",
+    "motor_skills_assessment": "on_track_for_age",
+    "communication_skills_assessment": "on_track_for_age",
+    "social_skills_assessment": "on_track_for_age",
+    "has_special_needs_diagnosis": false,
+    "special_needs_details": "",
+    "other_developmental_concerns": ""
+  },
+  "family_background": {
+    "family_structure": "single_parent_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Haeun lives with her father, who is her sole caregiver; the household is stable but busy, and they are preparing to relocate this summer for a new school placement in the fall.",
+    "cultural_religious_background": "Korean-American family background.",
+    "additional_family_information": "Soon-min has been Haeun's primary and sole caregiver since she was an infant, with occasional weekend support from her aunt."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "aunt_uncle",
+      "first_name": "Mira",
+      "last_name": "Baek",
+      "age": 34,
+      "lives_with_child": false
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "None",
+    "allergies": "No known allergies",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "No significant family medical history reported by caregiver",
+    "additional_medical_notes": "Longstanding sleep difficulties since toddlerhood; referred by developmental pediatrician (Dr. Alvarez) for evaluation of suspected circadian rhythm disorder, not yet formally diagnosed."
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "specialty",
+      "specialty_type": "developmental_pediatrics",
+      "provider": {
+        "name": "Dr. Alvarez",
+        "practice_name": "Sunrise Developmental Pediatrics",
+        "phone_number": "555-342-7781",
+        "email": "alvarez@sunrisedevpeds.com",
+        "specialty_label": "Developmental Pediatrician"
+      }
+    },
+    {
+      "role": "primary_care",
+      "specialty_type": "general_pediatrics",
+      "provider": {
+        "name": "Dr. Nancy Kim",
+        "practice_name": "Hillview Pediatric Associates",
+        "phone_number": "555-219-4456",
+        "email": "nkim@hillviewpeds.com",
+        "specialty_label": "Pediatrician"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "sleep_problems",
+      "eating_difficulties"
+    ],
+    "additional_information": "Caregiver reports that Haeun has experienced chronic, unexplained sleep disturbances since toddlerhood (bedtime resistance, frequent night waking, and morning exhaustion) that in turn drive significant eating difficulties, including skipped breakfasts due to lack of appetite from fatigue and dinnertime meltdowns linked to overtiredness and sensory sensitivity to food smells/textures. These issues are consistent across home, school, and her aunt's house. No academic, behavioral, or emotional concerns have been raised by teachers or others. Caregiver is seeking a concrete, practical plan for sleep and feeding before a planned summer relocation and fall school transition.",
+    "is_emergency_or_crisis": false
+  }
+}

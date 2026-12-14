@@ -1,0 +1,84 @@
+{
+  "child": {
+    "first_name": "Soraya",
+    "last_name": "Abara",
+    "date_of_birth": "2009-03-14",
+    "gender": "female",
+    "pronouns": "she/her",
+    "school_name": "Lincoln High School",
+    "grade_year": "grade_10",
+    "primary_language": "English",
+    "other_languages": ""
+  },
+  "developmental_history": {
+    "age_started_walking": "dont_remember",
+    "age_started_talking": "dont_remember",
+    "age_toilet_trained": "dont_remember",
+    "motor_skills_assessment": "some_challenges",
+    "communication_skills_assessment": "some_challenges",
+    "social_skills_assessment": "some_challenges",
+    "has_special_needs_diagnosis": true,
+    "special_needs_details": "Around age 8, a psychologist suggested Soraya had a 'mild developmental delay' but did not provide a specific diagnosis or detailed recommendations.",
+    "other_developmental_concerns": "Grandfather reports she has always been somewhat clumsy (bumping into furniture, misjudging distances roughly weekly) and slower than peers to pick up new skills, with these patterns being stable over time rather than worsening."
+  },
+  "family_background": {
+    "family_structure": "grandparent_led_family",
+    "number_of_siblings": 0,
+    "birth_order": "only_child",
+    "home_environment": "Stable, consistent home environment with her grandfather as primary and sole caregiver since she was a toddler; routines are predictable and supportive.",
+    "cultural_religious_background": "Nigerian-American family background; moderately religious, identifies as Christian.",
+    "additional_family_information": "Tobias took over informal care of Soraya when she was a toddler and later became her formal legal guardian. Her biological parents are not involved in her daily life."
+  },
+  "support_network_members": [
+    {
+      "relationship_to_child": "legal_guardian",
+      "first_name": "Tobias",
+      "last_name": "Abara",
+      "age": 63,
+      "lives_with_child": true
+    }
+  ],
+  "medical_history": {
+    "has_diagnosed_medical_conditions": false,
+    "current_medications": "None",
+    "allergies": "None known",
+    "vaccination_status": "up_to_date",
+    "previous_hospitalizations_or_surgeries": "None reported",
+    "family_medical_history": "Limited information available; biological parents' medical history largely unknown to the caregiver.",
+    "additional_medical_notes": ""
+  },
+  "diagnosed_conditions": [],
+  "provider_links": [
+    {
+      "role": "primary_care",
+      "specialty_type": "general_pediatrics",
+      "provider": {
+        "name": "Dr. Marcus Whitfield",
+        "practice_name": "Riverside Pediatric Associates",
+        "phone_number": "555-212-3344",
+        "email": "mwhitfield@riversidepeds.example.com",
+        "specialty_label": "Pediatrician"
+      }
+    },
+    {
+      "role": "specialty",
+      "specialty_type": "mental_health_counseling",
+      "provider": {
+        "name": "Dr. Elaine Foster",
+        "practice_name": "Bright Path Counseling Center",
+        "phone_number": "555-908-7612",
+        "email": "efoster@brightpathcounseling.example.com",
+        "specialty_label": "Licensed Counselor"
+      }
+    }
+  ],
+  "concerns_intake": {
+    "concerns": [
+      "anxiety_or_worry",
+      "learning_challenges",
+      "other"
+    ],
+    "additional_information": "Grandfather describes longstanding, stable (not worsening) patterns since early childhood: near-daily low-grade anxiety, weekly episodes of physical clumsiness/misjudging distances, and recurring difficulty grasping abstract academic concepts that teachers have flagged. He wants a thorough, current neuropsychological evaluation ahead of high school graduation requirements, as he feels the original childhood assessment never gave a clear picture of her needs.",
+    "is_emergency_or_crisis": false
+  }
+}
