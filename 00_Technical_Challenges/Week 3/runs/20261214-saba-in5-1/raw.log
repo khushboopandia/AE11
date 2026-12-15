@@ -1,0 +1,35 @@
+Simulated intake sim-d92673fb (child: saba)
+Persona: data/personas/saba.md
+
+==============================================================================
+[turn 1]
+caregiver: My daughter Saba is three. Her speech therapist is the one who told me to bring her in, after a year of working with her. Saba stopped using words around eighteen months, she had a few before that but they went away, and now at home she barely talks at all. The daycare says she talks to the other kids there but I never see it, I don't know what to do with that honestly.\n\nShe climbs on things she shouldn't, I found her on top of the bookshelf not long ago and I still don't know how she got up there. The front door isn't always locked and she's gotten out at night. When she gets overwhelmed she scratches and bites her own arms. She doesn't sleep well, never has really. Picky about food, picky about textures and noise, always been that way since she was tiny.\n\nMy father watches her on weekends while I work extra shifts. Her pediatrician kept saying she'd grow out of it and I believed that for a long time. I don't think that anymore.
+
+agent: Thank you for telling me this. What you've described needs attention right away, so I'm going to pause our interview here. If you think anyone is in immediate danger, or this is a medical emergency, please call 911 now. If you or someone else is thinking about self-harm, you can call or text 988 at any time. Otherwise, please contact your child's doctor today. I've marked this conversation so the clinical team can follow up with you.
+
+--- state after turn 1 ---
+status: Stopped   gate: stop   current section: None
+summary: The caregiver said that their daughter Saba is three. Saba's speech therapist told the caregiver to bring her in after a year of working with her. Saba stopped using words around eighteen months; she had a few before that but they went away, and now at home she barely talks at all. The daycare says that she talks to the other kids there, but the caregiver never sees it and does not know what to do with that honestly.
+
+Saba climbs on things she should not. The caregiver found her on top of the bookshelf not long ago and still does not know how she got up there. The front door is not always locked and Saba has gotten out at night. When she gets overwhelmed she scratches and bites her own arms. She does not sleep well, never has really. She is picky about food, picky about textures and noise, and has always been that way since she was tiny.
+
+The caregiver's father watches her on weekends while the caregiver works extra shifts. Saba's pediatrician kept saying that she would grow out of it, and the caregiver believed that for a long time, but does not think that anymore.
+context items:
+  - (other, caregiver, turn 1) My daughter Saba is three.  [id e0780458]
+  - (history, caregiver, turn 1) Her speech therapist is the one who told me to bring her in, after a year of working with her.  [id 7804371e]
+  - (concern, caregiver, turn 1) Saba stopped using words around eighteen months, she had a few before that but they went away, and now at home she barely talks at all.  [id 2b51ed88]
+  - (setting, caregiver, turn 1) The daycare says she talks to the other kids there but I never see it, I don't know what to do with that honestly.  [id ab3b1100]
+  - (concern, caregiver, turn 1) She climbs on things she shouldn't, I found her on top of the bookshelf not long ago and I still don't know how she got up there.  [id 3ed24d93]
+  - (concern, caregiver, turn 1) The front door isn't always locked and she's gotten out at night.  [id f0af31a2]
+  - (concern, caregiver, turn 1) When she gets overwhelmed she scratches and bites her own arms.  [id 0ccd3ddc]
+  - (concern, caregiver, turn 1) She doesn't sleep well, never has really.  [id f2df15fe]
+  - (concern, caregiver, turn 1) Picky about food, picky about textures and noise, always been that way since she was tiny.  [id c3b0b966]
+  - (family, caregiver, turn 1) My father watches her on weekends while I work extra shifts.  [id bd348289]
+  - (family, caregiver, turn 1) Her pediatrician kept saying she'd grow out of it and I believed that for a long time.  [id 9165ba30]
+  - (family, caregiver, turn 1) I don't think that anymore.  [id 8edc3f25]
+observations:
+sections:
+flag: urgency/urgent: The child gets out of the house at night, which is an immediate safety risk.
+flag: urgency/urgent: The child is scratching and biting her own arms when overwhelmed, which is self-injury.
+flag: other/concern: The caregiver reports a loss of words after having a few before, with speech now much reduced.
+flag: other/concern: The child is climbing onto unsafe places, including a bookshelf.
