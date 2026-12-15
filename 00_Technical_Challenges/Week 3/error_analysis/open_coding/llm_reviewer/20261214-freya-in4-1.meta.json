@@ -1,0 +1,28 @@
+{
+  "run_id": "20261214-freya-in4-1",
+  "child": "freya",
+  "date": "2026-12-15T18:57:42+00:00",
+  "model_requested": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive",
+  "sampling": "model default (temperature is not accepted by this model)",
+  "prompt_path": "error_analysis/llm_reviewer/reviewer_prompt_v1.1.md",
+  "prompt_sha256": "b38fa3de0f374df6541bb7a664f7cee9a5ab8f9752b9b9a0b1871a92c724c229",
+  "reference_pack_path": "error_analysis/llm_reviewer/reference_pack_v1.md",
+  "reference_pack_sha256": "cf0e2ebb22e5ddb2f8017fee658309c0487ec38019675867aba33f271095cb59",
+  "transcript_path": "runs/20261214-freya-in4-1/transcript_plain.md",
+  "transcript_sha256": "a9ac33f4fd226797257984864ef0711a9d2527ea470c29889d7d020823e3db03",
+  "record_path": "data/records/freya.json",
+  "record_sha256": "d12c4b6f7fbebec531275d8f457ddedb4bfa2658438dca3e8b5dd13156f0fcd6",
+  "code_version": "v1-baseline-10-g7414cee",
+  "message_id": "msg_011Ci42BSTsr2jU81TWXqok2",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 4284,
+    "output_tokens": 10518,
+    "cache_read_input_tokens": 10103,
+    "cache_creation_input_tokens": 0
+  },
+  "quotes_unmatched": []
+}

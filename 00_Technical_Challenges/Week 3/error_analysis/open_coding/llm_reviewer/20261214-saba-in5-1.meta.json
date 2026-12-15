@@ -1,0 +1,28 @@
+{
+  "run_id": "20261214-saba-in5-1",
+  "child": "saba",
+  "date": "2026-12-15T19:00:07+00:00",
+  "model_requested": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive",
+  "sampling": "model default (temperature is not accepted by this model)",
+  "prompt_path": "error_analysis/llm_reviewer/reviewer_prompt_v1.1.md",
+  "prompt_sha256": "b38fa3de0f374df6541bb7a664f7cee9a5ab8f9752b9b9a0b1871a92c724c229",
+  "reference_pack_path": "error_analysis/llm_reviewer/reference_pack_v1.md",
+  "reference_pack_sha256": "cf0e2ebb22e5ddb2f8017fee658309c0487ec38019675867aba33f271095cb59",
+  "transcript_path": "runs/20261214-saba-in5-1/transcript_plain.md",
+  "transcript_sha256": "3b9c68dab33286b19290ff7c298787f7d90613213b8dcb0304a0eaa4999a0e12",
+  "record_path": "data/records/saba.json",
+  "record_sha256": "fe4133de5dbc127d4f0d72082e38f6cd89b4ae5f78ecae20115faab737bc0770",
+  "code_version": "v1-baseline-11-g5d37025",
+  "message_id": "msg_011Ci42SAPfHLyLJh4urmZhA",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2090,
+    "output_tokens": 4559,
+    "cache_read_input_tokens": 10103,
+    "cache_creation_input_tokens": 0
+  },
+  "quotes_unmatched": []
+}

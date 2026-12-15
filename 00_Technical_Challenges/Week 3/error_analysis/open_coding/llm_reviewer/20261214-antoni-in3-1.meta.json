@@ -1,0 +1,36 @@
+{
+  "run_id": "20261214-antoni-in3-1",
+  "child": "antoni",
+  "date": "2026-12-15T18:54:12+00:00",
+  "model_requested": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive",
+  "sampling": "model default (temperature is not accepted by this model)",
+  "prompt_path": "error_analysis/llm_reviewer/reviewer_prompt_v1.1.md",
+  "prompt_sha256": "b38fa3de0f374df6541bb7a664f7cee9a5ab8f9752b9b9a0b1871a92c724c229",
+  "reference_pack_path": "error_analysis/llm_reviewer/reference_pack_v1.md",
+  "reference_pack_sha256": "cf0e2ebb22e5ddb2f8017fee658309c0487ec38019675867aba33f271095cb59",
+  "transcript_path": "runs/20261214-antoni-in3-1/transcript_plain.md",
+  "transcript_sha256": "9873edf77a868cfb3cba28599862ad25d17a887868738585ea7cdaca0108eb1e",
+  "record_path": "data/records/antoni.json",
+  "record_sha256": "5ae9aa305cf863e300e27521143b927590af4db97985220ac38d49e2a493e698",
+  "code_version": "v1-baseline-10-g7414cee",
+  "message_id": "msg_011Ci41suZ3gmd5wHvdwiYKq",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 6036,
+    "output_tokens": 13959,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 10103
+  },
+  "quotes_unmatched": [
+    "what have you tried.",
+    "no formal plan.",
+    "ability compared with other kids",
+    "fine unless the house is chaotic",
+    "harder to focus at school",
+    "I don't remember",
+    "watching videos after school."
+  ]
+}
