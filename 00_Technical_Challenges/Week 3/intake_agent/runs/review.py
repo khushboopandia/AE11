@@ -92,8 +92,6 @@ def review(client: anthropic.Anthropic | None, run_id: str, force: bool, dry_run
         return
     notes = "".join(b.text for b in response.content if b.type == "text").strip() + "\n"
     missing = unmatched_quotes(notes, transcript, form)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_md.write_text(notes, encoding="utf-8")
     u = response.usage
     meta = {
         "run_id": run_id, "child": child, "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -103,13 +101,15 @@ def review(client: anthropic.Anthropic | None, run_id: str, force: bool, dry_run
         "reference_pack_path": rel(PACK_PATH), "reference_pack_sha256": sha256(PACK_PATH),
         "transcript_path": rel(transcript_path), "transcript_sha256": sha256(transcript_path),
         "record_path": rel(record_path), "record_sha256": sha256(record_path),
-        "code_version": code_version(), "request_id": response._request_id, "stop_reason": response.stop_reason,
+        "code_version": code_version(), "message_id": response.id, "stop_reason": response.stop_reason,
         "usage": {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
                   "cache_read_input_tokens": u.cache_read_input_tokens,
                   "cache_creation_input_tokens": u.cache_creation_input_tokens},
         "quotes_unmatched": missing,
     }
+    OUT_DIR.mkdir(parents=True, exist_ok=True)  # both files written together, so a run never has notes without meta
     out_meta.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    out_md.write_text(notes, encoding="utf-8")
     served = "" if response.model == MODEL else f" (served by {response.model})"
     print(f"wrote {rel(out_md)}{served}; unmatched quotes: {len(missing)}")
     for q in missing:
