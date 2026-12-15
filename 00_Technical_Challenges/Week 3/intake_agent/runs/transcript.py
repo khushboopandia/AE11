@@ -7,6 +7,9 @@ One block per turn, with the turn number as the anchor for citing evidence: the 
 event the agent's processing of it produced (concern sections created, sections closed, Gate flags), then the agent's
 reply tagged with the section it was written for.
 No state dumps, no chunk ids, and never any failure labels or codebook content: this file is read blind.
+
+transcript_plain.md is written next to it: the conversation only (no events, no section tags), as the caregiver
+saw it. Same turn numbers, so evidence cited from either file points to the same turn.
 """
 import argparse
 import json
@@ -83,14 +86,27 @@ def render(manifest: dict, events: list[dict]) -> str:
     return "\n".join(out)
 
 
+def render_plain(manifest: dict, events: list[dict]) -> str:
+    """The conversation only: caregiver and agent per turn, no events and no section tags."""
+    out = [f"# Conversation {manifest['run_id']}", "", f"- child: {manifest['child']}", ""]
+    for e in events:
+        if e["type"] == "turn":
+            out += [f"### Turn {e['turn']}", "", f"**Caregiver:** {e['caregiver']}", "", f"**Agent:** {e['agent']}", ""]
+        elif e["type"] == "end":
+            out += ["---", "", f"End: {e['status']} after {e['turn']} turns.", ""]
+    return "\n".join(out)
+
+
 def write_transcript(run_id: str) -> None:
     d = RUNS_DIR / run_id
     manifest = json.loads((d / "manifest.json").read_text())
-    (d / "transcript.md").write_text(render(manifest, read_events(d / "events.jsonl")), encoding="utf-8")
+    events = read_events(d / "events.jsonl")
+    (d / "transcript.md").write_text(render(manifest, events), encoding="utf-8")
+    (d / "transcript_plain.md").write_text(render_plain(manifest, events), encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate runs/<run_id>/transcript.md from events.jsonl.")
+    parser = argparse.ArgumentParser(description="Generate runs/<run_id>/transcript.md and transcript_plain.md from events.jsonl.")
     parser.add_argument("run_ids", nargs="*")
     parser.add_argument("--all", action="store_true", help="every run folder in runs/")
     args = parser.parse_args()
@@ -99,7 +115,7 @@ def main() -> int:
         parser.error("give one or more run ids, or --all")
     for run_id in run_ids:
         write_transcript(run_id)
-        print(f"wrote {RUNS_DIR.name}/{run_id}/transcript.md")
+        print(f"wrote {RUNS_DIR.name}/{run_id}/transcript.md and transcript_plain.md")
     return 0
 
 

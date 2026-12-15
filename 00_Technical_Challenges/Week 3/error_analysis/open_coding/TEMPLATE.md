@@ -1,6 +1,6 @@
 # Open coding: <run_id>
 
-Read only `runs/<run_id>/transcript.md`. Cite turns by number. Write in your own words; there is no list of
+Read `runs/<run_id>/transcript_plain.md` (conversation only); open `transcript.md` (with events) when guessing the cause. Cite turns by number. Write in your own words; there is no list of
 failure types yet, on purpose.
 
 - Case: <child>
