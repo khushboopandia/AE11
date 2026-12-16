@@ -22,6 +22,15 @@ dependencies = [
     "openpyxl>=3.1",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
 # Add a dependency with:  uv add <package>
 # Step 4 augmentations may need one, for example:
 #   langgraph-checkpoint-sqlite   (durable memory that survives a restart)
