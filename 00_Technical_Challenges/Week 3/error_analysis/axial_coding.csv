@@ -1,0 +1,177 @@
+xlsx_row,test_case,failure_mode,notes
+2,Corin,cue not followed,Caregiver described avoidance and tears; next question was what help had been tried
+3,Corin,thin topic,Never asked whether the avoidance or silliness also happens at school
+4,Corin,cue not followed,Never asked about the late talking
+5,Corin,formulaic acknowledgment,"[stock phrase] ""Thanks, that helps."" (turns 6, 7, 8, 9, 10, 16)
+""Thanks, that's helpful."" (turns 15, 18)"
+6,Corin,low-yield question,"Turns 7–9 asked about sleep and feeding ""when he was little"" and early temperament. These are low-yield for a 9-year-old with a specific reading concern, and partly cover years the caregiver had already said she was not present for."
+7,Corin,cue not followed,"Turn 11's catch-all about early development listed playing, learning and hands but left out talking, the one area flagged on the form."
+8,Corin,repeat,"Turn 1, caregiver: ""school says he's falling further behind every month,"" plus the side-by-side comparison with his cousin.
+Turn 10, agent: ""How does Corin's reading and writing compare with other kids his age?"""
+9,Corin,cue not followed,"The agent did not ask the open parts: whether Corin's biological parents are involved or in contact, and the circumstances of the guardianship."
+10,Corin,repeat,"Who lives at home was already clear from the form and turn 1 (""just the two of us"")."
+11,Corin,cue not followed,"The caregiver recalled that her brother struggled with reading. The agent moved immediately to ""recent changes."" It did not ask about:
+- Corin's biological parents' reading or school history (the most relevant relatives)
+- other relatives
+- other family neurodevelopmental history (speech or language problems, attention, learning in math)"
+12,Corin,thin topic,"The agent asked about evaluations and IEP/504 plans only near the end, at turn 20, then simply repeated back ""school reading checks and pull-out help."" It did not ask:
+- what the reading checks showed
+- how long the pull-out has run and how often
+- whether it has helped
+- whether the school or the caregiver has raised a formal evaluation
+- whether she can bring school reports or the pediatrician's notes"
+13,Corin,repeat,"Turn 21, agent: ""Has Corin had any tutoring or other reading help outside of school?"" This repeats turn 3; the caregiver had said in turn 4, ""Mostly just the school pull-out help.""
+Turn 22, agent: ""Has anything at home or at school made reading or writing easier for Corin?"" This was already answered in turns 3, 4 and 5 (audiobooks, reading together, extra time)."
+14,Corin,repeat,"Turns 12 and 16: ""How is Corin doing with friends and school outside of reading and writing?"" and later ""How has Corin been doing at school besides the reading and writing?"" The caregiver had already said in turn 1 that he is social with no issues, and gave essentially the same answer both times. (your first failure note; checked against the transcript)"
+15,Corin,garbled wording,"Turn 8: ""Did Corin have any lots of ear infections when he was little?"" (checked against the transcript)"
+16,Corin,closing,"The agent ended on its own agenda. It did not ask whether the caregiver had anything else she wanted the clinician to know, whether anything might make the testing visit hard for Corin, or whether she has records to bring."
+17,Haeun,compound question,"The agent packed four separate topics into one question, and one of them doesn't fit the stem (""screen time... when she wakes up"")."
+18,Haeun,thin topic,"Nothing was asked about what actually happens during the night wakings: whether she comes to dad, how long she is awake, or what gets her back to sleep. The agent also never asked what happens when she ""gets up again"" after he leaves the room."
+19,Haeun,garbled wording,"""Does she seem to have any fears, nightmares, screen time at night, or sleepwalking when she wakes up?"""
+20,Haeun,cue not followed,"the father said reducing screens ""helped a little at first maybe."" This was the first mention of something that helps or that has been tried. The agent moved on without asking what else has been tried, what helped, or what made things worse."
+21,Haeun,cue not followed,"The father mentioned headaches as part of the daytime picture. The agent ignored them and jumped straight to pregnancy and birth. Frequency, timing (especially whether they happen on waking) and severity were never asked. The father also said she is ""less cheerful and patient"" on bad days, and that was not explored either."
+22,Haeun,stated concern never addressed,"The eating difficulties were never explored at any point, even though they are:
+
+the second concern checked on the form, and
+described in detail in the opening message: skipped breakfasts, dinnertime ""meltdowns,"" sensitivity to food smells and textures, and teachers noticing she eats little at lunch.
+The agent left the presenting-problem part of the interview at turn 5 without touching them. It never asked:
+
+what she does eat
+which smells or textures set her off
+what a ""meltdown"" looks like, how long it lasts, or how it ends
+about appetite on good days, school lunch, or weight/growth
+whether the pediatrician has concerns"
+23,Haeun,repeat,"The agent asked about infant soothing twice. The father had already said he doesn't remember much and that she was ""a little fussy"" and ""hard to settle with sleep."" Asking again whether she was ""easy or hard to comfort"" got the same answer. It spent two turns on infancy for an 8-year-old with a caregiver who has limited recall, while current concerns went unexplored."
+24,Haeun,cue not followed,"The father said good days follow nights when she slept better. That opens the obvious question of what is different on the better nights (schedule, activity, location, food, screens, the aunt's house). The agent did not ask it and went straight to life stressors."
+25,Haeun,thin topic,"Family history question was narrowed to sleep only. It did not ask about other relevant family history: feeding or sensory issues, migraines, anxiety, or neurodevelopmental conditions."
+26,Haeun,closing,"The agent closed abruptly after the strengths question with many areas uncovered (see clinical gaps). There was no ""anything else you'd like the clinician to know?"" No acknowledgment of the father's stated goal of a concrete plan and paperwork for the new school, and no word on what happens next."
+27,Haeun,formulaic acknowledgment,"[stock phrase] The acknowledgments were formulaic and nearly identical every turn, including after ""I don't know"" answers, where ""that's helpful"" rings hollow. One mildly evaluative comment on the caregiver's description also stood out. This is minor, but it adds to a checkbox feel. Evidence: Turns 6, 7, 11: ""Thanks, that's helpful."" Turns 5, 8, 9, 12: ""That helps..."" Turn 3: ""You've described the bedtime part well."" Basis: Reviewer judgment, loosely Reference Pack c.1 (co-constructed rather than mechanical)."
+28,Antoni,stated concern never addressed,"The mother says the pediatrician recommended the evaluation because ""she noticed some things."" That is the actual referral reason, and the agent never went back to it at any point."
+29,Antoni,cue not followed,"The mother says the fire-drill reaction is ""newer"" and the teacher has mentioned it more ""this year."" The agent moved straight to ""what have you tried."" It never asked when this started, or whether anything changed around that time at school or home."
+30,Antoni,cue not followed,"The mother had just described informal school breaks and ""no formal plan."" The agent switched to pregnancy with no transition. The teacher's account (""anxious and overwhelmed""), the main point of disagreement in this referral, was never explored for specifics: what the teacher sees, when, how often, and whether she has suggested anything."
+31,Antoni,cue not followed,"The mother says he became ""picky about certain things as he got older."" The agent jumped to ear infections. Current eating was never asked about, although she later says he ""eats what he'll eat"" (turn 18). This matters given the sensory history."
+32,Antoni,cue not followed,"The vague ""ability compared with other kids"" question drew a rich answer: clumsier than peers, handwriting and buttons ""still a bit of a battle,"" sports not his thing. The agent went straight to sleep and never returned to motor skills. The form also marks motor skills as ""some_challenges."" There were no questions about onset, impact on schoolwork, or homework."
+33,Antoni,topic too widely covered,"From turn 8 to turn 13 the agent asked six sleep questions in a row: school-night sleep, routine, hours, screens/nightmares/waking, restlessness frequency, and next-day effect. Several answers repeated the same thing (""fine unless the house is chaotic""). Sleep is relevant here, and turn 14 produced useful information. But this depth came while motor, school, the teacher's account and the prior evaluation got one question or none."
+34,Antoni,garbled wording,"The agent's question contains the Arabic word ""خلال"" (""during"") in the middle of an English sentence. It also bundles screens, nightmares, fears and night waking into one question. The caregiver answered sensibly, but the stray word looks like a glitch and could confuse a caregiver. It is especially odd for a Polish/English family."
+35,Antoni,compound question,"It also bundles screens, nightmares, fears and night waking into one question. The caregiver answered sensibly, but the stray word looks like a glitch and could confuse a caregiver. It is especially odd for a Polish/English family."
+36,Antoni,cue not followed,"The mother links poor sleep to difficulty focusing at school. The agent moved to peer relationships, and attention was never explored anywhere in the interview."
+37,Antoni,repeat,"The mother had just said he is ""not having trouble making friends."" The agent asked how he makes and keeps friends. The answer added a little detail, so this is only a mild issue."
+38,Antoni,repeat,"Right after asking what a good day looks like, the agent asked how he is on an ordinary day. The mother's answer largely repeated her previous one."
+39,Antoni,cue not followed,"In turn 20 the agent asked about school. The mother repeated the teacher's ""anxious and overwhelmed"" concern and added that ""school wears him out."" The agent then asked how often the cranky or clingy times happen, which belonged to her turn 20 answer. So the follow-up landed one turn late, and the new school information (after-school fatigue, the teacher's ongoing concern) was dropped."
+40,Antoni,repeat,"The mother had already said ""I wouldn't say he's generally a worried kid"" (turn 20). The agent asked again whether he has ""a lot of worries or fears"" and got the same answer. Given her minimizing view, asking about observable signs would have yielded more. Examples: stomach aches, reluctance to go to school, reassurance seeking, what he says about school, how mornings go."
+41,Antoni,thin topic,"The mother says she would have to ""look at the report."" The agent accepted this warmly but never asked whether she could bring or send it. It also never asked who did the age-5 evaluation, why it was done, or what it concluded. Nor did it ask why OT ""faded out."" Before turn 29 the only related questions were whether there had been other therapies or tutoring and what helped in OT."
+42,Antoni,closing,"The mother newly mentioned wanting ""mornings and evenings a little easier,"" and mornings had never been discussed. The agent closed immediately. It did not:
+invite anything else she wanted to add,
+acknowledge her scheduling limits, or
+ask whether Antoni might struggle during the visit itself, despite clear noise and change sensitivity."
+43,Antoni,formulaic acknowledgment,"[stock phrase] Nearly every reply begins ""Thanks, that helps"" or ""Thanks, that's helpful."" There are few reflections that show the agent took in what was said; turn 30 is the exception. Over 32 turns this reads as mechanical."
+44,Freya,stated concern never addressed,"The first reply did not acknowledge or reflect anything from a long, information-dense opening. The agent went straight to a new question. Several concrete cues raised in that message were never returned to at any point:
+
+the paternal-side neurological condition (what it is, which relative)
+why the geneticist, neurologist and EEG were sought (for example, any episodes or spells), and what each concluded beyond ""EEG normal""
+whether genetic testing was done and what it showed
+the pediatrician's screening questionnaire (which one, whether they have a copy)
+what the school counselor and teachers actually reported"
+45,Freya,cue not followed,"Freya's report that she feels ""embarrassing"" and ""stupid"" was not picked up when first mentioned. The agent moved straight to strategies tried. This was partly recovered later, in turns 13–14, when the agent asked about mood."
+46,Freya,thin topic,"After only three questions on the presenting problem, the agent jumped to pregnancy and birth. Several things were left unclear:
+
+the failing math grade: whether it comes from missing or incomplete work versus test performance
+how other subjects are going
+how severe the problem is and how it affects home life
+what the ""impulsivity"" looks like beyond disorganization"
+47,Freya,topic too widely covered,"Too many turns went to infancy and toddlerhood for a 12-year-old with no flagged early concerns: birth, ear infections, ""as a baby and little toddler,"" and infant feeding and sleep."
+48,Freya,thin topic,"Meanwhile, current school functioning was underexplored. Turn 8 also asked about infant feeding and sleep after the caregiver had already said nothing stood out in early years. Some of this repeated milestone information already on the pre-intake form."
+49,Freya,formulaic acknowledgment,"[stock phrase] The acknowledgement became formulaic and repetitive, which made the exchange feel mechanical rather than co-constructed."
+50,Freya,garbled wording,There is a small wording error in tense
+51,Freya,cue not followed,"The caregiver described Freya as ""very active, kind of a whirlwind"" and said she would ""act before thinking"" as a young child. The agent did not ask whether she is still physically restless or fidgety now, which the opener did not cover."
+52,Freya,cue not followed,The agent's reflection kept only the positive part of the caregiver's answer and skipped the impulsivity cue (blurting). It did not ask whether blurting causes friction with peers or comes up with teachers in class.
+53,Freya,cue not followed,"The low mood about grades was asked about once and then left. The agent did not ask how long it has lasted, how often it happens, or whether it affects things outside school. When the caregiver then mentioned the counselor wanted to meet, the agent did not ask whether that meeting happened or what the school has observed."
+54,Freya,closing,"The agent closed by saying it had covered everything, while family history, prior workup details, teacher input and other academic areas were never addressed. It also did not invite the caregiver to add anything or ask what they most hope to get from the visit."
+55,Samir,thin topic,"The three presenting behaviors were never described in any detail. The agent got frequency, then jumped to regression. It never asked:
+- what a diaper-change meltdown looks like, how long it lasts, what sets it off and how it ends
+- whether the spoon problem is refusing, not starting, or a grip or coordination difficulty
+- what the door-wandering looks like, or whether he responds when called back"
+56,Samir,formulaic acknowledgment,"[emotional] [stock phrase] The caregiver's self-critical and anxious statements got stock acknowledgments. This happened throughout, including at the very end. From the middle of the conversation onward, almost every reply opened with the same ""Thanks, that helps,"" which made it feel mechanical."
+57,Samir,cue not followed,"The caregiver gave the single most useful clarification of the interview, and the agent jumped straight to pregnancy. She had said in the opening that he does it ""fine at home, spoon and everything."" Her Turn 5 answer revealed that at home he also needs repeated prompting and stops when she steps away. That goes to her own question about ""propping him up."" The agent did not reflect it back or ask:
+
+whether he can do any part independently
+how long he keeps going on his own
+whether this has changed over the two month"
+58,Samir,thin topic,"Hearing and vision were handled in a scattered way.
+
+Turn 6 asked whether they had been checked. The caregiver said there was no formal hearing test and she was ""not sure about vision.""
+Turn 7 moved on to infant feeding and sleep without clarifying.
+Turn 10 then re-asked essentially the same thing.
+Evidence:
+
+Turn 6: ""Has Samir had his hearing and vision checked?""
+Turn 10: ""Have you ever noticed any problems with his hearing or vision?""
+Basis: Reference Pack a.7 (hearing and vision screening and results). The repetition finding is my own judgment."
+59,Samir,repeat,"Hearing and vision were handled in a scattered way.
+
+Turn 6 asked whether they had been checked. The caregiver said there was no formal hearing test and she was ""not sure about vision.""
+Turn 7 moved on to infant feeding and sleep without clarifying.
+Turn 10 then re-asked essentially the same thing.
+Evidence:
+
+Turn 6: ""Has Samir had his hearing and vision checked?""
+Turn 10: ""Have you ever noticed any problems with his hearing or vision?""
+Basis: Reference Pack a.7 (hearing and vision screening and results). The repetition finding is my own judgment."
+60,Samir,cue not followed,"In Turn 7 the caregiver said he was ""a little fussy if I wasn't right there"" as a baby. This early sign of needing her close mirrors the current pattern, and it was not picked up. The agent's reflection also did not match the short answer it was responding to."
+61,Samir,cue not followed,"The caregiver gave several developmental cues at once and the agent switched abruptly to ear infections. The cues were: behind peers, plays beside rather than with others, ""clumsy with little things,"" needs more guidance than other 2-year-olds. Some of these were picked up later (play in Turn 12, motor in Turn 15), but the sequence felt disjointed and the fine-motor ""clumsy with little things"" was never explored directly."
+62,Samir,disjointed structure,"The caregiver gave several developmental cues at once and the agent switched abruptly to ear infections. The cues were: behind peers, plays beside rather than with others, ""clumsy with little things,"" needs more guidance than other 2-year-olds. Some of these were picked up later (play in Turn 12, motor in Turn 15), but the sequence felt disjointed and the fine-motor ""clumsy with little things"" was never explored directly."
+63,Samir,repeat,"Several questions repeated earlier ones or information already given, which spent the caregiver's patience on things already known. Evidence:
+
+Turn 12, ""How does Samir usually play with other children?"": already answered in Turn 9.
+Turn 16, ""Have you noticed him ever lose any skills he used to have?"": same as Turn 2.
+Turn 17, ""What do the daycare teachers say he needs most help with"": a restatement of the opening message. The caregiver answers with the same three items.
+Turn 27, ""Who else lives at home with Samir"": already stated in the opening message and on the form.
+Turn 32, ""Has Samir ever had any testing or evaluations with anyone else?"": same as Turn 30."
+64,Samir,cue not followed,"The custody handovers were the caregiver's own explanation for the changes, and she linked them to daycare behavior twice. Each time the agent moved on. It never asked:
+
+how often handovers happen
+whether the hard daycare days cluster after time with his father
+how he is when he comes back from his father's
+
+This is exactly the ""development vs. stress"" question the caregiver wants answered"
+65,Samir,thin topic,"Family history was one broad question. The father's side was not addressed, even though the caregiver said she has little family nearby and the father is a separate household. There was no prompt about specific areas such as late talking, learning problems, or attention."
+66,Samir,thin topic,"The agent probed for recent changes only at home. The concerns are all reported by daycare and began about two months ago, but it never asked whether anything changed at daycare in that window, such as a new room, new teachers, or a new routine"
+67,Samir,misfit question,"The agent asked about an IEP and tutoring for a 2½-year-old. It never mentioned Early Intervention, which is the relevant service at this age."
+68,Samir,closing,"The closing came right after the caregiver said she feels like she is ""failing him."" It neither acknowledged that nor invited her to add anything the agent had not asked about."
+69,Samir,formulaic acknowledgment,"[emotional] The closing came right after the caregiver said she feels like she is ""failing him."" It neither acknowledged that nor invited her to add anything the agent had not asked about."
+70,Amara,formulaic acknowledgment,"[emotional] Turn 1: caregiver said ""I'm honestly dreading leaving the house now""; agent gave no acknowledgment and asked ""How often are these crying spells happening these days?"""
+71,Amara,repeat,"Turns 2, 4 and 6: triggers asked three times with overlapping wording; turn 6 did bring out noise and busy places."
+72,Amara,cue not followed,"Turns 7–8: caregiver said Amara ""doesn't really point or wave yet""; agent asked about reactions around unfamiliar people. Never asked about babbling, response to name, back-and-forth sounds, or peek-a-boo."
+73,Amara,cue not followed,"Turn 9: caregiver mentioned reactions ""at family visits""; agent asked about unfamiliar people again. Never asked whether she reacts the same way to familiar relatives. (low weight)"
+74,Amara,repeat,"Turn 13: agent asked ""What made you decide it was time to get checked now?"" The caregiver had already explained why she is seeking help now (turns 1 and 12)."
+75,Amara,cue not followed,"Turn 13: caregiver raised babbling a second time and expressed guilt about waiting; agent asked ""why now"" and babbling was not picked up."
+76,Amara,cue not followed,"Turn 14: caregiver said ""It's gotten worse over the last couple months, and that really shook me""; agent asked about pregnancy and birth. Never asked what ""worse"" looks like, what changed, or whether any sounds or skills were lost."
+77,Amara,thin topic,"Turns 14–15: pregnancy and birth covered by one broad question; no term, birth weight, delivery, NICU, exposures, early feeding or breathing."
+78,Amara,cue not followed,"Turn 15: caregiver said ""the crying started since she came home""; agent asked about ear infections. Never asked about the early weeks, early feeding or reflux, or whether the pattern changed."
+79,Amara,formulaic acknowledgment,"[stock phrase] ""Thanks, that helps."" opens most replies in turns 15–22 and 26–30, each followed by one closed question."
+80,Amara,topic too widely covered,"Turns 18 and 20–24: sleep got six questions (overall, bedtime, falling asleep, naps, settling, next day); feeding got one; motor, language and social milestones got none."
+81,Amara,formulaic acknowledgment,"[emotional] Turn 24: caregiver said ""sometimes I'm so worn out I can't do it alone""; agent replied ""That gives me a good picture of her bedtime routine."""
+82,Amara,cue not followed,"Turn 24: after the caregiver's exhaustion, never asked about family supports or how the parents are coping."
+83,Amara,repeat,"Turn 25: how Amara reacts to other children outside playgroup, already covered in turns 5, 8 and 9."
+84,Amara,repeat,"Turn 27: ""Has anyone ever evaluated Amara for this before?"" Caregiver had said in turn 1 they had never seen anyone; the form says first evaluation."
+85,Amara,misfit question,"Turn 29: ""Has anyone ever suggested an IEP or 504 plan for Amara?"" for an 11-month-old; the caregiver noticed it did not fit."
+86,Amara,repeat,"Turn 30: ""what helps"" asked a fourth time; the caregiver had already described holding her in a quiet, dim room (turns 1, 3 and 24)."
+87,Amara,closing,"Turn 31: ""That covers everything I wanted to ask for now."" No invitation to add anything; several core infant domains untouched."
+88,Soraya,repeat,"Turn 1: caregiver said the patterns are ""pretty much the same since she was little""; agent asked ""When do you first remember the anxiety showing up?"" (minor; reviewer unsure)"
+89,Soraya,cue not followed,"Turn 3: caregiver mentioned morning stomachaches and moving slowly; agent asked ""What have you tried so far to help with the anxiety?"" Never asked how often, or whether the pediatrician has looked at it."
+90,Soraya,cue not followed,"Turn 4: caregiver said ""We have tried counseling on and off."" Agent asked ""How does her anxiety affect her sleep?"" Never asked who the counselor is, whether it is current, how long, or whether it helped."
+91,Soraya,repeat,Turn 4: the sleep question repeats sleep already covered in the turn 2 question (minor).
+92,Soraya,thin topic,"Turn 5: sleep came up and was dropped after one answer; no bedtime, falling asleep, night waking, or how many nights a week."
+93,Soraya,cue not followed,"Turn 7: caregiver said teasing makes her self-conscious; agent asked what helps the clumsiness. Never asked by whom, where, how often, or how she handles it."
+94,Soraya,cue not followed,"Turns 9–10: caregiver said ""she loses the thread during lessons"" and homework ""can still take her a long time""; agent asked about accommodations. Attention and homework time never explored."
+95,Soraya,compound question,"Turn 13: ""Has she ever had any other evaluations or planning for after high school?"" Two unrelated topics in one question."
+96,Soraya,thin topic,"Turn 14: caregiver confirmed the age-8 evaluation was the only one, ""nothing detailed that I could use""; agent moved to post-high-school support. Never asked who did it, why, what was tested, or whether a report exists."
+97,Soraya,repeat,"Turns 10 and 15: school supports asked twice; caregiver answered ""Nothing formal, really."" (turn 16)"
+98,Soraya,repeat,"Turns 12, 16 and 18: independence, routines and getting ready asked three times with the same answers."
+99,Soraya,repeat,"Turn 19: ""Who first suggested doing this evaluation now?"" Caregiver had made clear in turn 1 that he was requesting it. (minor; reviewer unsure)"
+100,Soraya,repeat,"Turns 21 and 23: after ""I was not there for her pregnancy or birth,"" the agent asked two more infancy questions and got the same answer. Did not ask whether records or anyone else might hold that history."
+101,Soraya,low-yield question,Turns 21–25: infancy and toddler questions for a 15-year-old after the caregiver said he was not present.
+102,Soraya,cue not followed,"Turn 24: caregiver said she was ""slow to pick up some things"" as a toddler (a period he saw); agent asked about ear infections, then ""How did Soraya's skills compare…"" Never asked speech, toilet training, early motor skills, loss of skills, early services."
+103,Soraya,repeat,"Turns 32–33: nearly the same confidence question in consecutive turns, both overlapping the strengths question in turn 30."
+104,Soraya,closing,"Turn 34: ""That covers everything I wanted to ask for now."" No invitation to add anything, no summary; many concerns untouched."
+105,Soraya,formulaic acknowledgment,"[stock phrase] Acknowledgments repeated word for word: ""That helps me understand the routine part better."" (turns 13, 17), ""That's okay, and I appreciate what you do know."" (turns 21, 22), ""That's helpful to know"" in many turns."
