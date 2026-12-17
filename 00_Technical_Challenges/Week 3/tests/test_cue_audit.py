@@ -184,4 +184,43 @@ def test_quotes_match_and_wilson():
 def test_prompt_extraction():
     text = ca.prompt_text()
     assert text.startswith("You are auditing") and "PROMPT TEXT" not in text
-    assert ca.prompt_version() == "cue_audit_v0.1"
+    assert ca.prompt_version() == "cue_audit_" + ca.CURRENT_VERSION.replace("_", ".")
+    ca.use_version("v0_1")
+    try:
+        assert ca.prompt_version() == "cue_audit_v0.1" and ca.prompt_text().startswith("You are auditing")
+    finally:
+        ca.use_version(ca.CURRENT_VERSION)
+
+
+def test_carry_labels(tmp_path, monkeypatch):
+    import csv
+    monkeypatch.setattr(ca, "EVAL_DIR", tmp_path)
+    monkeypatch.setattr(ca, "rel", str)  # tmp_path is outside the project folder
+    run = "r1"
+    old = tmp_path / "labels/v_old"
+    old.mkdir(parents=True)
+    with (old / f"{run}.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(ca.LABEL_COLUMNS)
+        w.writerow([run, "c1", 1, "he covers his ears at the vacuum", "yes", "yes", 1, "What happens?", "asked"])
+        w.writerow([run, "c2", 1, "My cousin had trouble with spelling.", "yes", "no", "", "", "never asked"])
+        w.writerow([run, "c3", 3, "Fine, mostly.", "no", "", "", "", "plain answer"])
+    with (old / f"{run}_extra_cues.csv").open("w", newline="") as f:
+        csv.writer(f).writerows([ca.EXTRA_COLUMNS, [run, 2, "He runs to his room.", "missed"]])
+    ca.use_version("v_new")
+    try:
+        (tmp_path / "runs/v_new" / run).mkdir(parents=True)
+        new_cues = checked(cue(quote="covers his ears at the vacuum"),  # matches old c1 (contained)
+                           cue(cue_id="c2", turn=2, quote="He runs to his room.", addressed=False,
+                               addressing_turn=None, addressing_quote=None),  # matches the old extra cue
+                           cue(cue_id="c3", turn=2, quote="It's been like that since we moved.", addressed=False,
+                               addressing_turn=None, addressing_quote=None))  # new
+        (tmp_path / "runs/v_new" / run / "audit_checked.json").write_text(json.dumps({"cues": new_cues}))
+        ca.export_labels(run, force=False, carry_from="v_old")
+        rows = ca._read_csv(tmp_path / "labels/v_new" / f"{run}.csv")
+        assert [(r["is_cue"], r["addressed"], r["carried_from"]) for r in rows] == [
+            ("yes", "yes", "v_old c1"), ("yes", "", "v_old extra cue"), ("", "", "new")]
+        extras = ca._read_csv(tmp_path / "labels/v_new" / f"{run}_extra_cues.csv")
+        assert [e["quote"] for e in extras] == ["My cousin had trouble with spelling."]  # old yes-cue the new list lacks
+    finally:
+        ca.use_version(ca.CURRENT_VERSION)

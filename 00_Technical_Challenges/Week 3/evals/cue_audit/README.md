@@ -11,25 +11,45 @@ The code is in `intake_agent/evals/` (`cue_checks.py` for the checks, `cue_audit
 uv run python -m intake_agent.evals.cue_audit run --all-dev --dry-run   # parse the transcripts, no API call
 uv run python -m intake_agent.evals.cue_audit run --all-dev             # audit the 8 dev runs (Anthropic key in .env)
 uv run python -m intake_agent.evals.cue_audit summarize --all-dev       # counts and rates per run
-uv run python -m intake_agent.evals.cue_audit export_labels --all-dev   # blank labeling sheets in labels/
-#   ... fill in labels/<run_id>.csv, and add missed cues to labels/<run_id>_extra_cues.csv ...
-uv run python -m intake_agent.evals.cue_audit compare_labels --all-dev  # precision, recall, TPR, TNR -> compare/
+uv run python -m intake_agent.evals.cue_audit export_labels --all-dev   # blank labeling sheets in labels/<version>/
+#   ... fill in labels/<version>/<run_id>.csv, add missed cues to <run_id>_extra_cues.csv ...
+uv run python -m intake_agent.evals.cue_audit compare_labels --all-dev  # precision, recall, TPR, TNR -> compare/<version>/
 uv run pytest                                                           # unit tests, no API call
 ```
 
-To label blind, fill in the sheets before opening `runs/<run_id>/audit_checked.json`, which holds the model's
+To label blind, fill in the sheets before opening `runs/<version>/<run_id>/audit_checked.json`, which holds the model's
 verdicts. In the sheets, `is_cue` and `addressed` take yes, no or unsure (y, n and u also work).
 
 Planted-failure test: copy a transcript, edit it, and audit the copy with
 `run --transcript <path> --name planted-<something>`.
 
+## Prompt versions
+
+Each prompt version has its own folders, so labels made on one version's cue list stay with it. Every command takes
+`--version` (default: the current one, `v0_3`). After a prompt change, rerun and carry your labels over:
+
+```bash
+uv run python -m intake_agent.evals.cue_audit run 20261214-corin-in1-1                            # current version
+uv run python -m intake_agent.evals.cue_audit export_labels 20261214-corin-in1-1 --carry-from v0_1
+```
+
+Rows whose cue matches an earlier labeled cue (same turn, quotes_match) are pre-filled with your earlier labels;
+the `carried_from` column says from where, and `new` marks the rows still to label. Earlier cues you marked as cues
+that the new list lacks are moved to the extra-cues sheet. Check carried rows where the prompt's definitions changed.
+
+| Version | Change |
+|---|---|
+| v0_1 | First version; all 8 dev runs audited, Corin labeled |
+| v0_2 | Triggers (what sets a concern off) named in three places; not run |
+| v0_3 | After Corin: specific strengths can be cues; "nothing specific to ask" is not a cue; caregiver repeating a cue does not address it; v0.2's sentence on details of a listed thread removed |
+
 ## Folders
 
-- `runs/<run_id>/`: `raw_output.json` (the first reply, unchanged), `raw_output_retry.json` (only if there was a
+- `runs/<version>/<run_id>/`: `raw_output.json` (the first reply, unchanged), `raw_output_retry.json` (only if there was a
   retry), `audit_checked.json`, `summary.json` and `meta.json`. `meta.json` is written last.
-- `labels/`: your labeling sheets. `run` refuses to redo an audit that has a sheet, because the cue ids would
+- `labels/<version>/`: your labeling sheets. `run` refuses to redo an audit that has a sheet, because the cue ids would
   change under your labels.
-- `compare/<split>.md` and `.json`: the numbers plus every disagreement side by side.
+- `compare/<version>/<split>.md` and `.json`: the numbers plus every disagreement side by side.
 
 ## Choices made while building (not in the spec)
 

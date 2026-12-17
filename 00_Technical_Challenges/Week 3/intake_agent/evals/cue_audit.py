@@ -8,10 +8,16 @@ whether the interviewer ever asked about each one; code then checks every quote,
     uv run python -m intake_agent.evals.cue_audit export_labels <run_id> ...      (blank labeling sheets, verdicts hidden)
     uv run python -m intake_agent.evals.cue_audit compare_labels <run_id> ...     (model against Khushboo's labels)
 
-Spec: evals/cue_audit/CUE_AUDIT_SCRIPT_SPEC.md. Prompt: evals/cue_audit/prompts/ (only the text between the
-"PROMPT TEXT STARTS HERE" and "PROMPT TEXT ENDS HERE" headings is sent).
+    uv run python -m intake_agent.evals.cue_audit export_labels <run_id> --carry-from v0_1   (keep earlier labels)
 
-Per run, in evals/cue_audit/runs/<run_id>/:
+Every command takes --version (default: CURRENT_VERSION), the prompt version whose files it reads and writes.
+Spec: evals/cue_audit/CUE_AUDIT_SCRIPT_SPEC.md. Prompt: evals/cue_audit/prompts/cue_audit_prompt_<version>.md (only
+the text between the "PROMPT TEXT STARTS HERE" and "PROMPT TEXT ENDS HERE" headings is sent).
+
+Outputs are kept per prompt version, so labels made on one version's cue list stay with it:
+    evals/cue_audit/runs/<version>/<run_id>/, labels/<version>/, compare/<version>/
+
+Per run, in evals/cue_audit/runs/<version>/<run_id>/:
     raw_output.json        the model's first reply, unmodified
     raw_output_retry.json  the reply to the one retry, when there was one
     audit_checked.json     every cue with its check results (invalid cues kept, with reasons) and possible_covers
@@ -38,12 +44,22 @@ from . import cue_checks as cc
 MODEL = "claude-opus-5-5"
 EFFORT = "high"
 MAX_TOKENS = 64000
-PROMPT_PATH = ROOT / "evals/cue_audit/prompts/cue_audit_prompt_v0_1.md"
-OUT_DIR = ROOT / "evals/cue_audit/runs"
-LABELS_DIR = ROOT / "evals/cue_audit/labels"
-COMPARE_DIR = ROOT / "evals/cue_audit/compare"
+CURRENT_VERSION = "v0_3"
+EVAL_DIR = ROOT / "evals/cue_audit"
 LABEL_COLUMNS = ["run_id", "cue_id", "turn", "quote", "is_cue", "addressed", "addressing_turn", "addressing_quote",
                  "reason"]
+LABEL_FIELDS = ["is_cue", "addressed", "addressing_turn", "addressing_quote", "reason"]
+
+
+def use_version(version: str) -> None:
+    """Point every path at one prompt version's files."""
+    global VERSION, PROMPT_PATH, OUT_DIR, LABELS_DIR, COMPARE_DIR
+    VERSION = version
+    PROMPT_PATH = EVAL_DIR / f"prompts/cue_audit_prompt_{version}.md"
+    OUT_DIR, LABELS_DIR, COMPARE_DIR = (EVAL_DIR / d / version for d in ("runs", "labels", "compare"))
+
+
+use_version(CURRENT_VERSION)
 EXTRA_COLUMNS = ["run_id", "turn", "quote", "reason"]
 
 
@@ -55,7 +71,8 @@ class AuditFailed(RuntimeError):
 # Prompt and request
 # --------------------------------------------------------------------------------------------------------------------
 
-def prompt_text(path: Path = PROMPT_PATH) -> str:
+def prompt_text(path: Path | None = None) -> str:
+    path = path or PROMPT_PATH
     text = path.read_text(encoding="utf-8")
     m = re.search(r"^## PROMPT TEXT STARTS HERE[ \t]*\n(.*?)\n## PROMPT TEXT ENDS HERE", text, re.DOTALL | re.MULTILINE)
     if not m:
@@ -63,7 +80,8 @@ def prompt_text(path: Path = PROMPT_PATH) -> str:
     return m.group(1).strip()
 
 
-def prompt_version(path: Path = PROMPT_PATH) -> str:
+def prompt_version(path: Path | None = None) -> str:
+    path = path or PROMPT_PATH
     m = re.search(r"v(\d+)_(\d+)", path.stem)
     return f"cue_audit_v{m.group(1)}.{m.group(2)}" if m else path.stem
 
@@ -301,7 +319,9 @@ def summarize_runs(run_ids: list[str]) -> None:
 # Labeling sheets and comparison
 # --------------------------------------------------------------------------------------------------------------------
 
-def export_labels(run_id: str, force: bool) -> None:
+def export_labels(run_id: str, force: bool, carry_from: str | None = None) -> None:
+    """Blank labeling sheets for one run, or, with carry_from, sheets pre-filled with your labels from an earlier
+    prompt version wherever a cue matches (same turn, quotes_match). Unmatched rows stay blank and are marked new."""
     path = OUT_DIR / run_id / "audit_checked.json"
     if not path.exists():
         print(f"skip {run_id}: no audit")
@@ -311,15 +331,60 @@ def export_labels(run_id: str, force: bool) -> None:
         print(f"skip {run_id}: labeling sheet exists (it may hold your labels; --force overwrites)")
         return
     cues = [c for c in json.loads(path.read_text())["cues"] or [] if c["valid"]]
+    rows = [{"run_id": run_id, "cue_id": c["cue_id"], "turn": c["turn"], "quote": c["quote"],
+             **{f: "" for f in LABEL_FIELDS}} for c in cues]  # the model's verdict and reasoning stay out
+    extras: list[dict] = []
+    columns = LABEL_COLUMNS
+    if carry_from:
+        old_dir = EVAL_DIR / "labels" / carry_from
+        old_sheet = old_dir / f"{run_id}.csv"
+        if not old_sheet.exists():
+            print(f"skip {run_id}: no {carry_from} labels to carry ({rel(old_sheet)})")
+            return
+        old = [r for r in _read_csv(old_sheet) if any(r.get(f) for f in LABEL_FIELDS)]
+        old_extra_path = old_dir / f"{run_id}_extra_cues.csv"
+        old_extra = [r for r in _read_csv(old_extra_path) if r.get("quote")] if old_extra_path.exists() else []
+        used, used_extra = set(), set()
+        columns = LABEL_COLUMNS + ["carried_from"]
+        for row in rows:
+            hit = next((i for i, r in enumerate(old) if i not in used and r["turn"].isdigit()
+                        and cc.quotes_match(int(r["turn"]), r["quote"], row["turn"], row["quote"])), None)
+            if hit is not None:
+                used.add(hit)
+                row.update({f: old[hit][f] for f in LABEL_FIELDS})
+                row["carried_from"] = f"{carry_from} {old[hit]['cue_id']}"
+                continue
+            hit = next((i for i, r in enumerate(old_extra) if i not in used_extra and r["turn"].isdigit()
+                        and cc.quotes_match(int(r["turn"]), r["quote"], row["turn"], row["quote"])), None)
+            if hit is not None:  # a cue you added by hand that the model now lists: it is a cue, verdict still open
+                used_extra.add(hit)
+                row.update({"is_cue": "yes", "reason": old_extra[hit].get("reason", "")})
+                row["carried_from"] = f"{carry_from} extra cue"
+            else:
+                row["carried_from"] = "new"
+        # Your earlier cues that the new list lacks are misses now: they go to the extra-cues sheet.
+        extras = [{"run_id": run_id, "turn": r["turn"], "quote": r["quote"],
+                   "reason": f"[carried from {carry_from} {r['cue_id']}] {r['reason']}".strip()}
+                  for i, r in enumerate(old) if i not in used and _yn(r["is_cue"]) == "yes"]
+        extras += [{"run_id": run_id, "turn": r["turn"], "quote": r["quote"],
+                    "reason": f"[carried from {carry_from} extra cues] {r.get('reason', '')}".strip()}
+                   for i, r in enumerate(old_extra) if i not in used_extra]
+        dropped = [r for i, r in enumerate(old) if i not in used and _yn(r["is_cue"]) != "yes"]
     LABELS_DIR.mkdir(parents=True, exist_ok=True)
     with sheet.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(LABEL_COLUMNS)
-        for c in cues:  # the model's verdict, reasoning and possible covers are deliberately left out
-            w.writerow([run_id, c["cue_id"], c["turn"], c["quote"], "", "", "", "", ""])
+        w = csv.DictWriter(f, fieldnames=columns)
+        w.writeheader()
+        w.writerows(rows)
     with extra.open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow(EXTRA_COLUMNS)
-    print(f"wrote {rel(sheet)} ({len(cues)} cues) and {rel(extra)}")
+        w = csv.DictWriter(f, fieldnames=EXTRA_COLUMNS)
+        w.writeheader()
+        w.writerows(extras)
+    print(f"wrote {rel(sheet)} ({len(rows)} cues) and {rel(extra)} ({len(extras)} rows)")
+    if carry_from:
+        new = sum(r["carried_from"] == "new" for r in rows)
+        print(f"    {len(rows) - new} rows carried from {carry_from}, {new} new to label; "
+              f"{len(extras)} earlier cues not in the new list moved to extra cues; "
+              f"{len(dropped)} earlier non-cue or unsure rows not in the new list dropped")
 
 
 def _read_csv(path: Path) -> list[dict]:
@@ -488,7 +553,14 @@ def main() -> int:
     cmds["run"].add_argument("--transcript", type=Path, help="audit this transcript file instead of a run")
     cmds["run"].add_argument("--name", help="output folder name, required with --transcript")
     cmds["export_labels"].add_argument("--force", action="store_true", help="overwrite existing labeling sheets")
+    cmds["export_labels"].add_argument("--carry-from", metavar="VERSION",
+                                       help="pre-fill with your labels from this earlier prompt version, e.g. v0_1")
+    for p in cmds.values():
+        p.add_argument("--version", default=CURRENT_VERSION, help=f"prompt version (default {CURRENT_VERSION})")
     args = parser.parse_args()
+    use_version(args.version)
+    if not PROMPT_PATH.exists():
+        parser.error(f"no prompt file for version {args.version}: {rel(PROMPT_PATH)}")
 
     if args.cmd == "run" and args.transcript:
         if not args.name or args.run_ids or args.all_dev:
@@ -526,7 +598,7 @@ def main() -> int:
         summarize_runs([r for r, _, _ in targets])
     elif args.cmd == "export_labels":
         for run_id, _, _ in targets:
-            export_labels(run_id, args.force)
+            export_labels(run_id, args.force, args.carry_from)
     elif args.cmd == "compare_labels":
         compare_labels([r for r, _, _ in targets])
     return 0
