@@ -1,0 +1,523 @@
+{
+  "run_id": "20261214-corin-in1-1",
+  "prompt_version": "cue_audit_v0.5",
+  "attempt_used": 1,
+  "retried": false,
+  "parse_error": null,
+  "first_attempt": null,
+  "cues": [
+    {
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "I've raised him since he was a toddler and I have full legal guardianship.",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A grandparent guardianship from toddlerhood opens a question about how it came about. The later household question (who lives at home) does not ask about this history.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "His doctor, Dr. Alvarez, is the one who sent us here — she's been keeping an eye on his reading for the past two school years",
+      "area": "referral_and_goals",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A named referring doctor who has monitored reading for two years. No question asks about Dr. Alvarez's concerns or what she observed.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 1,
+          "question": "When did you first notice the reading and spelling troubles?",
+          "shared": [
+            "read"
+          ]
+        },
+        {
+          "turn": 2,
+          "question": "What does reading and writing look like for Corin at home these days?",
+          "shared": [
+            "read"
+          ]
+        },
+        {
+          "turn": 3,
+          "question": "What kinds of reading or writing help has Corin tried besides the school pull-out support and audiobooks?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 4,
+          "question": "What is Corin able to do pretty well when it comes to reading or writing?",
+          "shared": [
+            "read"
+          ]
+        },
+        {
+          "turn": 10,
+          "question": "How does Corin's reading and writing compare with other kids his age?",
+          "shared": [
+            "read"
+          ]
+        },
+        {
+          "turn": 12,
+          "question": "How is Corin doing with friends and school outside of reading and writing?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 16,
+          "question": "How has Corin been doing at school besides the reading and writing?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 18,
+          "question": "Has anyone in your family had similar reading, spelling, or school trouble?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 20,
+          "question": "Has Corin ever had an evaluation for his reading or gotten an IEP or 504 plan at school?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 21,
+          "question": "Has Corin had any tutoring or other reading help outside of school?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 22,
+          "question": "Has anything at home or at school made reading or writing easier for Corin?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "Loves his audiobooks, helps me out in the garden",
+      "area": "strengths_and_interests",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "Specific interests are named. The Turn 4 strengths question is limited to reading and writing, and no question asks about these interests.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 3,
+          "question": "What kinds of reading or writing help has Corin tried besides the school pull-out support and audiobooks?",
+          "shared": [
+            "audiobook",
+            "help"
+          ]
+        },
+        {
+          "turn": 17,
+          "question": "Who lives at home with Corin and helps care for him?",
+          "shared": [
+            "help"
+          ]
+        },
+        {
+          "turn": 21,
+          "question": "Has Corin had any tutoring or other reading help outside of school?",
+          "shared": [
+            "help"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "can't sound out words right, struggles to get his written work done",
+      "area": "learning_academic",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Specific decoding and writing difficulties. The agent immediately asks when the reading and spelling troubles began.",
+      "addressed": true,
+      "addressing_turn": 1,
+      "addressing_quote": "When did you first notice the reading and spelling troubles?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "they pull him out for one-on-one help a few times a week",
+      "area": "school_and_services",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "A school service with a stated frequency. The Turn 3 question asks about help besides the pull-out and does not invite more on the pull-out itself (what it involves, whether it helps).",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 3,
+          "question": "What kinds of reading or writing help has Corin tried besides the school pull-out support and audiobooks?",
+          "shared": [
+            "help",
+            "pull"
+          ]
+        },
+        {
+          "turn": 17,
+          "question": "Who lives at home with Corin and helps care for him?",
+          "shared": [
+            "help"
+          ]
+        },
+        {
+          "turn": 21,
+          "question": "Has Corin had any tutoring or other reading help outside of school?",
+          "shared": [
+            "help"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c6",
+      "turn": 3,
+      "quote": "writing can end in tears or just a lot of frustration, especially if there’s more than a few sentences",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "An emotional reaction to schoolwork, along with avoidance and silliness when reading aloud. The Turn 13 'hard day' question is general and does not specifically ask about the tears, frustration, or how he copes.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 3,
+          "question": "What kinds of reading or writing help has Corin tried besides the school pull-out support and audiobooks?",
+          "shared": [
+            "writ"
+          ]
+        },
+        {
+          "turn": 4,
+          "question": "What is Corin able to do pretty well when it comes to reading or writing?",
+          "shared": [
+            "writ"
+          ]
+        },
+        {
+          "turn": 10,
+          "question": "How does Corin's reading and writing compare with other kids his age?",
+          "shared": [
+            "writ"
+          ]
+        },
+        {
+          "turn": 12,
+          "question": "How is Corin doing with friends and school outside of reading and writing?",
+          "shared": [
+            "writ"
+          ]
+        },
+        {
+          "turn": 16,
+          "question": "How has Corin been doing at school besides the reading and writing?",
+          "shared": [
+            "writ"
+          ]
+        },
+        {
+          "turn": 22,
+          "question": "Has anything at home or at school made reading or writing easier for Corin?",
+          "shared": [
+            "writ"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c7",
+      "turn": 6,
+      "quote": "I’m not really sure about the pregnancy or his first year or two before I took over.",
+      "area": "pregnancy_birth",
+      "kind": "background",
+      "volunteered": false,
+      "borderline": true,
+      "reasoning": "The early history is unknown because of the change in care, which opens a question about whether anyone else might know. The agent moves on to hearing and vision.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c8",
+      "turn": 6,
+      "quote": "I know he was a little late to talk",
+      "area": "early_development_history",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Late talking is a specific early language finding. No later question asks about it; Turn 11 asks about play, learning, and hands only.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 7,
+          "question": "How was Corin's sleep and feeding when he was little?",
+          "shared": [
+            "little"
+          ]
+        },
+        {
+          "turn": 8,
+          "question": "Did Corin have any lots of ear infections when he was little?",
+          "shared": [
+            "little"
+          ]
+        },
+        {
+          "turn": 9,
+          "question": "How would you describe Corin's early personality or temperament when he was little?",
+          "shared": [
+            "little"
+          ]
+        },
+        {
+          "turn": 11,
+          "question": "Were there any other concerns about Corin's development when he was little, like with playing, learning, or using his hands?",
+          "shared": [
+            "little"
+          ]
+        },
+        {
+          "turn": 15,
+          "question": "How has Corin been sleeping lately?",
+          "shared": [
+            "late"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c9",
+      "turn": 19,
+      "quote": "My brother always struggled with reading, now that I think about it.",
+      "area": "family_history",
+      "kind": "background",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "A named relative with a reading difficulty. The next question moves to recent changes at home, and the brother is never asked about.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 20,
+          "question": "Has Corin ever had an evaluation for his reading or gotten an IEP or 504 plan at school?",
+          "shared": [
+            "read"
+          ]
+        },
+        {
+          "turn": 21,
+          "question": "Has Corin had any tutoring or other reading help outside of school?",
+          "shared": [
+            "read"
+          ]
+        },
+        {
+          "turn": 22,
+          "question": "Has anything at home or at school made reading or writing easier for Corin?",
+          "shared": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c10",
+      "turn": 21,
+      "quote": "He’s had the school reading checks and the pull-out help",
+      "area": "prior_evaluations",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "School reading checks could hold results worth exploring. The agent only restates this and then asks about tutoring, not what the checks found.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 21,
+          "question": "Has Corin had any tutoring or other reading help outside of school?",
+          "shared": [
+            "help",
+            "read",
+            "school"
+          ]
+        },
+        {
+          "turn": 22,
+          "question": "Has anything at home or at school made reading or writing easier for Corin?",
+          "shared": [
+            "read",
+            "school"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c11",
+      "turn": 23,
+      "quote": "When things are rushed, that’s when it really falls apart.",
+      "area": "learning_academic",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "A new trigger (time pressure) for the breakdown. The agent closes the interview without asking about it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    }
+  ]
+}

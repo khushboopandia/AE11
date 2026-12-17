@@ -1,0 +1,422 @@
+{
+  "run_id": "20261214-antoni-in3-1",
+  "prompt_version": "cue_audit_v0.5",
+  "attempt_used": 1,
+  "retried": false,
+  "parse_error": null,
+  "first_attempt": null,
+  "cues": [
+    {
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "I guess she noticed some things at his checkup.",
+      "area": "referral_and_goals",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "The pediatrician referred him after noticing unnamed concerns. No Agent question asks what the pediatrician noticed.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 23,
+          "question": "Besides being cranky or clingy, have you noticed Antoni having a lot of worries or fears?",
+          "shared": [
+            "notic"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "my job doesn't give me much room to move things around",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "The caregiver mentions work constraints, which may bear on her circumstances and supports. No Agent question follows up on this.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "He had some sensory testing when he was 5",
+      "area": "prior_evaluations",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is a prior evaluation. The Agent asked about the OT but never about the testing or what it found.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "there was early intervention stuff then, occupational therapy I think",
+      "area": "school_and_services",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This names an earlier service. The Agent later asked what helped during the OT.",
+      "addressed": true,
+      "addressing_turn": 28,
+      "addressing_quote": "What seemed to help Antoni most during the occupational therapy when he was 5?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "His teacher keeps telling me he seems anxious and overwhelmed in class",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "The teacher has reported anxiety and overwhelm. The Agent immediately asked when else he gets overwhelmed.",
+      "addressed": true,
+      "addressing_turn": 1,
+      "addressing_quote": "Besides tags and fire drills, when else do you notice Antoni getting overwhelmed?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c6",
+      "turn": 1,
+      "quote": "he hates tags in his shirts, he's been covering his ears during the fire drills at school lately",
+      "area": "sensory_processing",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "These are specific sensory reactions. The Agent's question in the same turn refers to them directly.",
+      "addressed": true,
+      "addressing_turn": 1,
+      "addressing_quote": "Besides tags and fire drills, when else do you notice Antoni getting overwhelmed?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c7",
+      "turn": 1,
+      "quote": "his dad has some issues with drinking and it makes it hard to keep things consistent, routines, appointments, all of that",
+      "area": "safety_or_adversity",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is parental substance use affecting the household. No Agent question ever returns to it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 15,
+          "question": "How does Antoni usually make friends and keep them?",
+          "shared": [
+            "keep"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c8",
+      "turn": 2,
+      "quote": "if plans change last minute he gets clingy and restless",
+      "area": "repetitive_restricted",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "This is distress at a change of plans, a new thread. The later question on the frequency of clingy times plausibly invites more on it, but it is not specific to plan changes.",
+      "addressed": true,
+      "addressing_turn": 21,
+      "addressing_quote": "How often do those cranky or clingy times happen for Antoni?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c9",
+      "turn": 2,
+      "quote": "At school the teacher said he can put his head down or ask to leave the room when it gets too much.",
+      "area": "school_and_services",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is an informal school accommodation. The Agent next asked what he or his teachers have tried when he is overwhelmed.",
+      "addressed": true,
+      "addressing_turn": 3,
+      "addressing_quote": "What have you or his teachers tried so far when Antoni gets overwhelmed?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c10",
+      "turn": 6,
+      "quote": "just picky about certain things as he got older",
+      "area": "adaptive_daily_living",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": true,
+      "reasoning": "Selective eating continues into the present, and he 'eats what he'll eat' in Turn 18. No Agent question asks about eating.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c11",
+      "turn": 8,
+      "quote": "he’s clumsier than some of them. Handwriting and buttons are still a bit of a battle, and sports are not really his thing",
+      "area": "motor_coordination",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "These are specific motor difficulties. The Agent moved to sleep and never asked about motor skills.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c12",
+      "turn": 8,
+      "quote": "Socially he does better one on one than in a group.",
+      "area": "social_communication",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "This is a social pattern that favors one-on-one over groups. The Agent later asked how he gets along with other kids.",
+      "addressed": true,
+      "addressing_turn": 14,
+      "addressing_quote": "How does Antoni get along with other kids at school or on the playground?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c13",
+      "turn": 9,
+      "quote": "If things get chaotic at home, he has a harder time settling and can stay up later or get restless.",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "Trouble settling to sleep is tied to household chaos. The Agent later asked how often he is restless at bedtime.",
+      "addressed": true,
+      "addressing_turn": 12,
+      "addressing_quote": "How often does Antoni get restless at bedtime or during the night?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c14",
+      "turn": 14,
+      "quote": "it seems harder for him to focus at school",
+      "area": "attention_executive",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": true,
+      "reasoning": "This is a focus difficulty at school, which is new. No Agent question asks about attention or focus.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 14,
+          "question": "How does Antoni get along with other kids at school or on the playground?",
+          "shared": [
+            "school"
+          ]
+        },
+        {
+          "turn": 16,
+          "question": "Does Antoni ever have trouble with conversation, reading social cues, or getting teased at school or recess?",
+          "shared": [
+            "school"
+          ]
+        },
+        {
+          "turn": 20,
+          "question": "How is Antoni doing in school overall these days?",
+          "shared": [
+            "school"
+          ]
+        },
+        {
+          "turn": 22,
+          "question": "When Antoni gets cranky or clingy, does it usually get in the way at home or school?",
+          "shared": [
+            "school"
+          ]
+        },
+        {
+          "turn": 26,
+          "question": "Has Antoni had any school supports like an IEP or 504 plan?",
+          "shared": [
+            "school"
+          ]
+        },
+        {
+          "turn": 28,
+          "question": "What seemed to help Antoni most during the occupational therapy when he was 5?",
+          "shared": [
+            "seem"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c15",
+      "turn": 32,
+      "quote": "maybe make mornings and evenings a little easier",
+      "area": "adaptive_daily_living",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "This implies difficulty with morning routines that was not described before. The Agent closed without asking about it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    }
+  ]
+}

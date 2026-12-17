@@ -1,0 +1,278 @@
+{
+  "run_id": "20261214-haeun-in2-1",
+  "prompt_version": "cue_audit_v0.4",
+  "attempt_used": 1,
+  "retried": false,
+  "parse_error": null,
+  "first_attempt": null,
+  "cues": [
+    {
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "we're moving this summer",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "An upcoming move is a specific family change. The Turn 10 question asks about changes other than the move, so it does not invite more about the move itself.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "Bedtime is a fight most nights, she wakes up multiple times through the night",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Specific sleep problem with bedtime resistance and night waking. The Agent asked what bedtime looks like in Turn 2.",
+      "addressed": true,
+      "addressing_turn": 2,
+      "addressing_quote": "What does bedtime usually look like for her?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "by mid-morning she's running on fumes",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Daytime tiredness is a specific finding. The Agent asked how tiredness affects her during the day.",
+      "addressed": true,
+      "addressing_turn": 4,
+      "addressing_quote": "How does her tiredness affect her during the day?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "She skips breakfast almost every day because she's too wiped out to even be hungry",
+      "area": "adaptive_daily_living",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A specific eating difficulty, also echoed by the school lunch report. No Agent question ever asked about eating or meals.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 4,
+          "question": "How does her tiredness affect her during the day?",
+          "shared": [
+            "day"
+          ]
+        },
+        {
+          "turn": 9,
+          "question": "What does a typical good day look like for Haeun?",
+          "shared": [
+            "day"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "dinner turns into a meltdown because she's overtired",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Dinner meltdowns are a specific behavior. No question asked what the meltdowns look like or how they are handled.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c6",
+      "turn": 1,
+      "quote": "gets set off by smells or textures of food",
+      "area": "sensory_processing",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Specific sensitivity to food smells and textures. No question about sensory reactions followed.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c7",
+      "turn": 1,
+      "quote": "at her aunt's on weekends",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "A named relative who regularly cares for her, which suggests a care arrangement. No question about the aunt or the weekend arrangement followed.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c8",
+      "turn": 1,
+      "quote": "I've been handling this solo since she was a baby and I'm running on the same fumes she is at this point.",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Solo caregiving and caregiver exhaustion are specific circumstances. No question asked about supports or the caregiver's situation.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 7,
+          "question": "What was she like as a baby in terms of feeding and soothing?",
+          "shared": [
+            "baby"
+          ]
+        },
+        {
+          "turn": 8,
+          "question": "Was she generally easy or hard to comfort as a baby?",
+          "shared": [
+            "baby"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c9",
+      "turn": 5,
+      "quote": "that her head hurts",
+      "area": "medical_health",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Headaches are a new physical symptom. Later medical questions covered pregnancy, ear infections and hearing/vision, not headaches.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c10",
+      "turn": 6,
+      "quote": "I’m not sure about the pregnancy or the newborn period, honestly. I don’t have those details.",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": false,
+      "borderline": true,
+      "reasoning": "A caregiver without pregnancy details may point to a guardianship or adoption context. No question explored why the details are unavailable.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "run_id": "20261214-haeun-in2-1",
+  "prompt_version": "cue_audit_v0.5",
+  "n_cues_total": 13,
+  "n_cues_valid": 13,
+  "n_cues_invalid": 0,
+  "invalid_rate": 0.0,
+  "n_duplicate_flagged": 0,
+  "n_borderline": 6,
+  "main": {
+    "note": "valid cues, safety_or_adversity excluded",
+    "including_borderline": {
+      "all": {
+        "n": 13,
+        "n_addressed": 2,
+        "n_not_addressed": 11,
+        "not_addressed_rate": 0.846,
+        "low_n": false
+      },
+      "by_kind": {
+        "background": {
+          "n": 4,
+          "n_addressed": 0,
+          "n_not_addressed": 4,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "concern": {
+          "n": 9,
+          "n_addressed": 2,
+          "n_not_addressed": 7,
+          "not_addressed_rate": 0.778,
+          "low_n": true
+        }
+      },
+      "by_area": {
+        "adaptive_daily_living": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "emotional_mood": {
+          "n": 2,
+          "n_addressed": 0,
+          "n_not_addressed": 2,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "household_family_context": {
+          "n": 3,
+          "n_addressed": 0,
+          "n_not_addressed": 3,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "medical_health": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "pregnancy_birth": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "sensory_processing": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "sleep": {
+          "n": 4,
+          "n_addressed": 2,
+          "n_not_addressed": 2,
+          "not_addressed_rate": 0.5,
+          "low_n": true
+        }
+      }
+    },
+    "excluding_borderline": {
+      "all": {
+        "n": 7,
+        "n_addressed": 2,
+        "n_not_addressed": 5,
+        "not_addressed_rate": 0.714,
+        "low_n": true
+      },
+      "by_kind": {
+        "background": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "concern": {
+          "n": 6,
+          "n_addressed": 2,
+          "n_not_addressed": 4,
+          "not_addressed_rate": 0.667,
+          "low_n": true
+        }
+      },
+      "by_area": {
+        "adaptive_daily_living": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "emotional_mood": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "household_family_context": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "medical_health": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "sensory_processing": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "sleep": {
+          "n": 2,
+          "n_addressed": 2,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        }
+      }
+    }
+  },
+  "safety_or_adversity": {
+    "note": "kept out of the main rates until a decision is made",
+    "n": 0,
+    "n_addressed": 0,
+    "n_not_addressed": 0,
+    "not_addressed_rate": null,
+    "low_n": true
+  }
+}
