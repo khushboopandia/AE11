@@ -1,0 +1,288 @@
+{
+  "gold_file": "evals/cue_audit/labels/gold_labels_dev_v1.csv",
+  "prompt_version": "cue_audit_v0.4",
+  "runs": [
+    "20261214-antoni-in3-1",
+    "20261214-corin-in1-1",
+    "20261214-haeun-in2-1"
+  ],
+  "reading": "na = no follow-up needed (not a failure); dup rows count toward the thread named in the link file; open, unsure and blank are left out",
+  "cue_level": {
+    "model_cues": {
+      "correct": 29,
+      "wrong": 5,
+      "split": 1,
+      "unsure": 0,
+      "unlabeled": 1
+    },
+    "precision": {
+      "k": 29,
+      "n": 34,
+      "rate": 0.853,
+      "ci95": [
+        0.699,
+        0.936
+      ]
+    },
+    "recall": {
+      "k": 30,
+      "n": 44,
+      "rate": 0.682,
+      "ci95": [
+        0.534,
+        0.8
+      ]
+    }
+  },
+  "verdict_level": {
+    "positive_class": "not addressed (gold no)",
+    "TPR": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "ci95": [
+        0.839,
+        1.0
+      ]
+    },
+    "TNR": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.701,
+        1.0
+      ]
+    },
+    "confusion": {
+      "gold_no_model_not": 20,
+      "gold_no_model_addressed": 0,
+      "gold_yes_or_na_model_addressed": 9,
+      "gold_yes_or_na_model_not": 0,
+      "of_which_gold_na": 0
+    },
+    "excluded": {}
+  },
+  "failures_end_to_end": {
+    "note": "the evaluator's output as used: its 'not addressed' flags against gold failures (yes cue, addressed no), counting cues it missed or wrongly listed; flags on cues with no gold row and on second listings (splits) left out",
+    "flag_precision": {
+      "k": 20,
+      "n": 23,
+      "rate": 0.87,
+      "ci95": [
+        0.679,
+        0.955
+      ]
+    },
+    "failure_recall": {
+      "k": 20,
+      "n": 22,
+      "rate": 0.909,
+      "ci95": [
+        0.722,
+        0.975
+      ]
+    }
+  },
+  "per_run_flag_counts": {
+    "20261214-antoni-in3-1": {
+      "model_cues": 13,
+      "model_not_addressed": 6,
+      "false_flags": 1,
+      "unlabeled_flags": 0,
+      "split_flags": 0,
+      "gold_not_addressed": 6
+    },
+    "20261214-corin-in1-1": {
+      "model_cues": 13,
+      "model_not_addressed": 10,
+      "false_flags": 1,
+      "unlabeled_flags": 1,
+      "split_flags": 0,
+      "gold_not_addressed": 8
+    },
+    "20261214-haeun-in2-1": {
+      "model_cues": 10,
+      "model_not_addressed": 8,
+      "false_flags": 1,
+      "unlabeled_flags": 0,
+      "split_flags": 0,
+      "gold_not_addressed": 8
+    }
+  },
+  "verdict_disagreements": [],
+  "model_cues_gold_says_not_cue": [
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c7",
+      "turn": 2,
+      "quote": "if plans change last minute he gets clingy and restless",
+      "model": "addressed",
+      "model_addressing": "turn 2: Has anything changed about these sensitivities over time, like getting better, worse, or staying about the same?",
+      "model_reasoning": "This is distress at sudden changes in plans; the same-turn question about how 'these sensitivities' changed over time arguably covers it, but it is broad.",
+      "gold_note": "Part of the answer to the overwhelmed question (model false cue)"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c8",
+      "turn": 2,
+      "quote": "At school the teacher said he can put his head down or ask to leave the room when it gets too much.",
+      "model": "addressed",
+      "model_addressing": "turn 3: What have you or his teachers tried so far when Antoni gets overwhelmed?",
+      "model_reasoning": "These are informal classroom accommodations; in Turn 3 the Agent asks what teachers have tried.",
+      "gold_note": "Part of the same answer (model false cue)"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c13",
+      "turn": 32,
+      "quote": "maybe make mornings and evenings a little easier",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "This implies mornings are difficult, which was not raised before; the Agent closed the interview without asking.",
+      "gold_note": "Goal statement (model false cue)"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "Loves his audiobooks, helps me out in the garden",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "Specific interests are named. Later strength questions ask only about reading and writing, and no question explores the garden or the audiobook interest.",
+      "gold_note": "Strengths already stated, no follow-up needed (see open strengths line above)"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c10",
+      "turn": 6,
+      "quote": "I’m not sure about the pregnancy or the newborn period, honestly. I don’t have those details.",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A caregiver without pregnancy details may point to a guardianship or adoption context. No question explored why the details are unavailable.",
+      "gold_note": "Bare I don't know (model false)"
+    }
+  ],
+  "gold_cues_missed": [
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 1,
+      "quote": "he's a totally different kid at 9 than he was then",
+      "gold_addressed": "yes",
+      "gold_note": "T2 agent: Has anything changed about these sensitivities over time..."
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 1,
+      "quote": "I just want to know where he's at right now, like a baseline I guess, so later on we have something to compare to as he gets older.",
+      "gold_addressed": "na",
+      "gold_note": "Goal statement"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 19,
+      "quote": "It’s mostly when things get noisy or thrown off that you see more of a struggle.",
+      "gold_addressed": "na",
+      "gold_note": "Statement on its own"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 30,
+      "quote": "He also likes watching videos for a bit after school, which helps him unwind.",
+      "gold_addressed": "no",
+      "gold_note": "Screen time, decided Dec 17. Known miss of prompt v0.4"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 30,
+      "quote": "He likes quieter things mostly, like building with Legos or drawing, and he’ll do better if it’s just one other kid.",
+      "gold_addressed": "na",
+      "gold_note": "Statement on its own"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 1,
+      "quote": "His doctor, Dr. Alvarez, is the one who sent us here",
+      "gold_addressed": "open",
+      "gold_note": "Your sheet says addressed via the caregiver's own sentence (not allowed). Open: complete as said (NA), or ask what the doctor did or found?"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 1,
+      "quote": "I want to know exactly what's going on with those and what he's good at so we can work with it",
+      "gold_addressed": "na",
+      "gold_note": "Goal statement, complete as said"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 4,
+      "quote": "being told to try harder never helped much",
+      "gold_addressed": "na",
+      "gold_note": "Complete answer to what was tried; model listing it as not addressed is a false flag"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 1,
+      "quote": "He's social, minds his manners, gets along with everybody, no issues there at all.",
+      "gold_addressed": "open",
+      "gold_note": "Your extra cue. Open: conflicts with audiobooks/garden being not a cue; later friends and school question T12 would address it"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 1,
+      "quote": "His cousin, who's a year younger than him, is already reading chapter books on her own, and Corin still trips over simple sentences.",
+      "gold_addressed": "yes",
+      "gold_note": "T10 agent: How does Corin's reading and writing compare with other kids his age?"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "turn": 1,
+      "quote": "Dr. Alvarez referred us for an evaluation of Haeun's sleep issues before she starts her new school in the fall",
+      "gold_addressed": "na",
+      "gold_note": "Statement on its own"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "turn": 1,
+      "quote": "I'm hoping to walk out of this with an actual plan — something concrete for getting her to sleep and getting food into her,",
+      "gold_addressed": "na",
+      "gold_note": "Goal statement"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "turn": 4,
+      "quote": "We’ve tried cutting back screens in the evening too, and that helped a little at first maybe, but it didn’t really fix it.",
+      "gold_addressed": "no",
+      "gold_note": "Known miss of prompt v0.4"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "turn": 8,
+      "quote": "a little fussy sometimes",
+      "gold_addressed": "yes",
+      "gold_note": "T8 agent: Was she generally easy or hard to comfort as a baby? (also a plain answer to the feeding and soothing question; not a failure either way)"
+    }
+  ],
+  "split_listings": [
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "struggles to get his written work done",
+      "model": "addressed",
+      "model_addressing": "turn 2: What does reading and writing look like for Corin at home these days?",
+      "model_reasoning": "A difficulty with written work that is separate from decoding. The agent asks what reading and writing look like at home."
+    }
+  ],
+  "model_cues_not_in_gold": [
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "she's been keeping an eye on his reading for the past two school years",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "The doctor's monitoring and referral could be asked about, such as what she observed or recommended. No question asks about Dr. Alvarez or her concerns."
+    }
+  ]
+}

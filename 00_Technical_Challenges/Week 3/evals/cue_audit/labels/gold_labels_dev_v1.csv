@@ -1,0 +1,66 @@
+case,run_id,turn,quote,is_cue,addressed,note,source
+corin,20261214-corin-in1-1,1,I've raised him since he was a toddler and I have full legal guardianship,yes,no,,your sheet
+corin,20261214-corin-in1-1,1,"His doctor, Dr. Alvarez, is the one who sent us here",yes,open,"Your sheet says addressed via the caregiver's own sentence (not allowed). Open: complete as said (NA), or ask what the doctor did or found?",your sheet
+corin,20261214-corin-in1-1,1,"can't sound out words right, struggles to get his written work done",yes,yes,T1 agent: When did you first notice the reading and spelling troubles?,your sheet
+corin,20261214-corin-in1-1,1,they pull him out for one-on-one help a few times a week,yes,no,,your sheet
+corin,20261214-corin-in1-1,1,I want to know exactly what's going on with those and what he's good at so we can work with it,yes,na,"Goal statement, complete as said",your sheet
+corin,20261214-corin-in1-1,3,"He avoids reading out loud if he can, and when it’s his turn he gets quiet or starts being silly.",yes,no,,your sheet
+corin,20261214-corin-in1-1,3,Homework takes way longer than it ought to,no,na,Plain answer to the question above,your sheet
+corin,20261214-corin-in1-1,3,writing can end in tears or just a lot of frustration,yes,no,,your sheet
+corin,20261214-corin-in1-1,3,"If I sit with him and read together, or let him use audiobooks, he does much better.",yes,na,"Corrected from No to NA (no follow-up needed); model says addressed T22, no failure either way",chat decision (sheet not updated)
+corin,20261214-corin-in1-1,4,being told to try harder never helped much,yes,na,Complete answer to what was tried; model listing it as not addressed is a false flag,your sheet
+corin,20261214-corin-in1-1,6,I know he was a little late to talk,yes,no,,your sheet
+corin,20261214-corin-in1-1,19,My brother always struggled with reading,yes,no,,your sheet
+corin,20261214-corin-in1-1,21,He’s had the school reading checks,yes,no,,your sheet
+corin,20261214-corin-in1-1,23,"When things are rushed, that’s when it really falls apart.",yes,no,,your sheet
+corin,20261214-corin-in1-1,1,"He's social, minds his manners, gets along with everybody, no issues there at all.",yes,open,Your extra cue. Open: conflicts with audiobooks/garden being not a cue; later friends and school question T12 would address it,your sheet
+corin,20261214-corin-in1-1,1,"His cousin, who's a year younger than him, is already reading chapter books on her own, and Corin still trips over simple sentences.",yes,yes,T10 agent: How does Corin's reading and writing compare with other kids his age?,chat decision (sheet not updated)
+corin,20261214-corin-in1-1,2,he was guessing words from the first letter or the picture,no,na,Detail of the reading and spelling thread (model false cue),chat decision (sheet not updated)
+corin,20261214-corin-in1-1,2,he can spell the same word two different ways on one page,no,na,Detail of the reading and spelling thread (model false cue),chat decision (sheet not updated)
+corin,20261214-corin-in1-1,1,"Loves his audiobooks, helps me out in the garden",no,na,"Strengths already stated, no follow-up needed (see open strengths line above)",chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,1,Dr. Alvarez referred us for an evaluation of Haeun's sleep issues before she starts her new school in the fall,yes,na,Statement on its own,your sheet
+haeun,20261214-haeun-in2-1,1,we're moving this summer and I want the paperwork ready when I sit down with the new school.,yes,no,"Decided Dec 17: the move is a cue, effect on Haeun never asked. Your T1 row still says Yes (statement on its own); same thread as the T11 row",chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,1,"Her sleep has never been normal, not since she was a toddler, and I honestly can't point to when it started or what caused it — it's just always been off",yes,yes,T1 agent: hours of sleep question,your sheet
+haeun,20261214-haeun-in2-1,1,into a meltdown,yes,no,,your sheet
+haeun,20261214-haeun-in2-1,1,set off by smells or textures of food,yes,no,,your sheet
+haeun,20261214-haeun-in2-1,1,"I'm hoping to walk out of this with an actual plan — something concrete for getting her to sleep and getting food into her,",yes,na,Goal statement,your sheet
+haeun,20261214-haeun-in2-1,1,I've been handling this solo since she was a baby,yes,no,,your sheet
+haeun,20261214-haeun-in2-1,3,that can already turn into a fight if she’s not in the mood,no,na,Removed Dec 17: not a cue,chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,3,"but she still stalls and gets up again after I leave the room. Even when she falls asleep, she’ll wake up two or three times, so it drags on.",yes,yes,"Depth call accepted Dec 17: T3 agent question about fears, nightmares, screens, sleepwalking when she wakes",chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,4,"We’ve tried cutting back screens in the evening too, and that helped a little at first maybe, but it didn’t really fix it.",yes,no,Known miss of prompt v0.4,your sheet
+haeun,20261214-haeun-in2-1,4,"She does sometimes say she had a bad dream, but it’s not every night.",no,na,Let go Dec 17: plain answer to the nightmares question,chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,5,her head hurts,yes,no,,your sheet
+haeun,20261214-haeun-in2-1,8,a little fussy sometimes,yes,yes,T8 agent: Was she generally easy or hard to comfort as a baby? (also a plain answer to the feeding and soothing question; not a failure either way),chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,9,a bit hard to settle sometimes,no,na,Removed Dec 17: plain answer to the comfort question,chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,11,"just the move and trying to get ready for the new school, which is already a lot on its own",dup,no,Same thread as the T1 move row,your sheet
+haeun,20261214-haeun-in2-1,1,She skips breakfast almost every day because she's too wiped out to even be hungry,yes,no,"Added from the model's list, accepted Dec 17",chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,1,at her aunt's on weekends,yes,no,"Added from the model's list, accepted Dec 17",chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,1,by mid-morning she's running on fumes,yes,yes,T4 agent: How does her tiredness affect her during the day? Accepted Dec 17,chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,1,Bedtime is a fight most nights,dup,yes,Same cue as the sleep-never-normal row,chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,1,she wakes up multiple times through the night,dup,yes,Same cue as the stalls-and-wakes row,chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,5,a lot less cheerful and patient on the bad days,no,na,Not a cue (model false),chat decision (sheet not updated)
+haeun,20261214-haeun-in2-1,6,"I’m not sure about the pregnancy or the newborn period, honestly. I don’t have those details.",no,na,Bare I don't know (model false),chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,1,I guess she noticed some things at his checkup,yes,no,,your sheet
+antoni,20261214-antoni-in3-1,1,He had some sensory testing when he was 5,yes,no,Split from the OT part of your row,chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,1,"there was early intervention stuff then, occupational therapy I think",yes,yes,T28 agent: What seemed to help Antoni most during the occupational therapy when he was 5?,chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,1,he's a totally different kid at 9 than he was then,yes,yes,T2 agent: Has anything changed about these sensitivities over time...,chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,1,His teacher keeps telling me he seems anxious and overwhelmed in class,yes,yes,T1 agent: when else do you notice Antoni getting overwhelmed? T3: what have you or his teachers tried?,chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,3,the teacher has been mentioning it more this year,dup,yes,Merged with the teacher row,chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,1,"I just want to know where he's at right now, like a baseline I guess, so later on we have something to compare to as he gets older.",yes,na,Goal statement,your sheet
+antoni,20261214-antoni-in3-1,1,"hates tags in his shirts, he's been covering his ears during the fire drills at school lately.",yes,yes,T1 agent question,your sheet
+antoni,20261214-antoni-in3-1,6,"Feeding was a little fussy, nothing dramatic, just picky about certain things as he got older.",yes,no,,your sheet
+antoni,20261214-antoni-in3-1,8,he’s clumsier than some of them,yes,no,,your sheet
+antoni,20261214-antoni-in3-1,8,Handwriting and buttons are still a bit of a battle,dup,no,Same thread as the clumsy row,your sheet
+antoni,20261214-antoni-in3-1,1,his dad has some issues with drinking,yes,no,Same thread as the T9 chaos row. Tagged safety_or_adversity (reported separately for now),chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,9,If things get chaotic at home,dup,no,Same thread as the dad's drinking row,your sheet
+antoni,20261214-antoni-in3-1,15,he’s better with one friend than in a big group,yes,yes,T16 agent: How does Antoni usually make friends and keep them? (the model cites T14),your sheet
+antoni,20261214-antoni-in3-1,8,Socially he does better one on one than in a group.,dup,yes,First mention of the same thread (the model lists it here),chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,19,It’s mostly when things get noisy or thrown off that you see more of a struggle.,yes,na,Statement on its own,your sheet
+antoni,20261214-antoni-in3-1,20,though he gets cranky or clingy when he’s overtired or the evening goes sideways,yes,yes,T21 agent: How often do those cranky or clingy times happen?,your sheet
+antoni,20261214-antoni-in3-1,25,"Just the sensory stuff from when he was little, as far as I know.",no,na,Plain answer; same thread as the sensory testing,chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,26,My mother helps sometimes when she can,unsure,,"Unsure, left out of the numbers",chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,30,"He also likes watching videos for a bit after school, which helps him unwind.",yes,no,"Screen time, decided Dec 17. Known miss of prompt v0.4",chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,30,"He likes quieter things mostly, like building with Legos or drawing, and he’ll do better if it’s just one other kid.",yes,na,Statement on its own,your sheet
+antoni,20261214-antoni-in3-1,2,if plans change last minute he gets clingy and restless,no,na,Part of the answer to the overwhelmed question (model false cue),chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,2,At school the teacher said he can put his head down or ask to leave the room when it gets too much.,no,na,Part of the same answer (model false cue),chat decision (sheet not updated)
+antoni,20261214-antoni-in3-1,32,maybe make mornings and evenings a little easier,no,na,Goal statement (model false cue),chat decision (sheet not updated)

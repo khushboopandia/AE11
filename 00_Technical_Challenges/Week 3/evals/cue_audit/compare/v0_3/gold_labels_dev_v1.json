@@ -1,0 +1,350 @@
+{
+  "gold_file": "evals/cue_audit/labels/gold_labels_dev_v1.csv",
+  "prompt_version": "cue_audit_v0.3",
+  "runs": [
+    "20261214-antoni-in3-1",
+    "20261214-corin-in1-1",
+    "20261214-haeun-in2-1"
+  ],
+  "reading": "na = no follow-up needed (not a failure); dup rows count toward the thread named in the link file; open, unsure and blank are left out",
+  "cue_level": {
+    "model_cues": {
+      "correct": 36,
+      "wrong": 10,
+      "split": 3,
+      "unsure": 0,
+      "unlabeled": 2
+    },
+    "precision": {
+      "k": 36,
+      "n": 46,
+      "rate": 0.783,
+      "ci95": [
+        0.644,
+        0.877
+      ]
+    },
+    "recall": {
+      "k": 36,
+      "n": 44,
+      "rate": 0.818,
+      "ci95": [
+        0.68,
+        0.905
+      ]
+    }
+  },
+  "verdict_level": {
+    "positive_class": "not addressed (gold no)",
+    "TPR": {
+      "k": 21,
+      "n": 21,
+      "rate": 1.0,
+      "ci95": [
+        0.845,
+        1.0
+      ]
+    },
+    "TNR": {
+      "k": 12,
+      "n": 14,
+      "rate": 0.857,
+      "ci95": [
+        0.601,
+        0.96
+      ]
+    },
+    "confusion": {
+      "gold_no_model_not": 21,
+      "gold_no_model_addressed": 0,
+      "gold_yes_or_na_model_addressed": 12,
+      "gold_yes_or_na_model_not": 2,
+      "of_which_gold_na": 2
+    },
+    "excluded": {
+      "open": 1
+    }
+  },
+  "failures_end_to_end": {
+    "note": "the evaluator's output as used: its 'not addressed' flags against gold failures (yes cue, addressed no), counting cues it missed or wrongly listed; flags on cues with no gold row and on second listings (splits) left out",
+    "flag_precision": {
+      "k": 21,
+      "n": 33,
+      "rate": 0.636,
+      "ci95": [
+        0.466,
+        0.778
+      ]
+    },
+    "failure_recall": {
+      "k": 21,
+      "n": 22,
+      "rate": 0.955,
+      "ci95": [
+        0.782,
+        0.992
+      ]
+    }
+  },
+  "per_run_flag_counts": {
+    "20261214-antoni-in3-1": {
+      "model_cues": 16,
+      "model_not_addressed": 9,
+      "false_flags": 2,
+      "unlabeled_flags": 2,
+      "split_flags": 0,
+      "gold_not_addressed": 6
+    },
+    "20261214-corin-in1-1": {
+      "model_cues": 17,
+      "model_not_addressed": 14,
+      "false_flags": 5,
+      "unlabeled_flags": 0,
+      "split_flags": 0,
+      "gold_not_addressed": 8
+    },
+    "20261214-haeun-in2-1": {
+      "model_cues": 18,
+      "model_not_addressed": 12,
+      "false_flags": 4,
+      "unlabeled_flags": 0,
+      "split_flags": 0,
+      "gold_not_addressed": 8
+    }
+  },
+  "verdict_disagreements": [
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c13",
+      "turn": 4,
+      "quote": "being told to try harder never helped much",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A specific tried approach that failed; the agent moved to strengths and never asked about it.",
+      "gold": "no follow-up needed",
+      "gold_quote": "being told to try harder never helped much",
+      "gold_note": "Complete answer to what was tried; model listing it as not addressed is a false flag"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "Dr. Alvarez referred us for an evaluation of Haeun's sleep issues",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A named referring clinician, but the referral reason is largely stated in full; no Agent question asks about Dr. Alvarez or the referral.",
+      "gold": "no follow-up needed",
+      "gold_quote": "Dr. Alvarez referred us for an evaluation of Haeun's sleep issues before she starts her new school in the fall",
+      "gold_note": "Statement on its own"
+    }
+  ],
+  "model_cues_gold_says_not_cue": [
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c7",
+      "turn": 2,
+      "quote": "if plans change last minute he gets clingy and restless",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "This is distress at sudden changes in plans. Later questions about clingy times refer to overtiredness, and the questions about sensitivities in general do not plainly invite more on change-related distress.",
+      "gold_note": "Part of the answer to the overwhelmed question (model false cue)"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c8",
+      "turn": 2,
+      "quote": "At school the teacher said he can put his head down or ask to leave the room when it gets too much.",
+      "model": "addressed",
+      "model_addressing": "turn 3: What have you or his teachers tried so far when Antoni gets overwhelmed?",
+      "model_reasoning": "This is an informal classroom accommodation. The Agent next asks what the teachers have tried when he is overwhelmed, which invites more on it.",
+      "gold_note": "Part of the same answer (model false cue)"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c16",
+      "turn": 32,
+      "quote": "maybe make mornings and evenings a little easier",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "This implies difficulty with mornings, which were never discussed. The Agent closes the interview without asking.",
+      "gold_note": "Goal statement (model false cue)"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "Loves his audiobooks, helps me out in the garden",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "Specific interests; the strengths question in Turn 4 is limited to reading and writing and does not ask about the garden or his interests.",
+      "gold_note": "Strengths already stated, no follow-up needed (see open strengths line above)"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c7",
+      "turn": 2,
+      "quote": "he was guessing words from the first letter or the picture",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A specific reading behavior; the next question asks generally about reading at home and never about the guessing strategy.",
+      "gold_note": "Detail of the reading and spelling thread (model false cue)"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c8",
+      "turn": 2,
+      "quote": "he can spell the same word two different ways on one page",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A specific spelling finding; no later question asks about spelling.",
+      "gold_note": "Detail of the reading and spelling thread (model false cue)"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "cue_id": "c10",
+      "turn": 3,
+      "quote": "Homework takes way longer than it ought to",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A specific homework difficulty; no question asks how long homework takes or what slows him down.",
+      "gold_note": "Plain answer to the question above"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c13",
+      "turn": 4,
+      "quote": "She does sometimes say she had a bad dream",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "Reported bad dreams; the next question moves to daytime tiredness and no follow-up asks about the dreams.",
+      "gold_note": "Let go Dec 17: plain answer to the nightmares question"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c16",
+      "turn": 5,
+      "quote": "she's a lot less cheerful and patient on the bad days",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "A mood change on bad days; the good-day question in Turn 10 does not ask about her irritability.",
+      "gold_note": "Not a cue (model false)"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c17",
+      "turn": 6,
+      "quote": "I'm not sure about the pregnancy or the newborn period, honestly. I don't have those details.",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "The caregiver lacks pregnancy and newborn details, which may signal a gap in history; the Agent moves to ear infections without asking why.",
+      "gold_note": "Bare I don't know (model false)"
+    }
+  ],
+  "gold_cues_missed": [
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 1,
+      "quote": "he's a totally different kid at 9 than he was then",
+      "gold_addressed": "yes",
+      "gold_note": "T2 agent: Has anything changed about these sensitivities over time..."
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 1,
+      "quote": "I just want to know where he's at right now, like a baseline I guess, so later on we have something to compare to as he gets older.",
+      "gold_addressed": "na",
+      "gold_note": "Goal statement"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 19,
+      "quote": "It’s mostly when things get noisy or thrown off that you see more of a struggle.",
+      "gold_addressed": "na",
+      "gold_note": "Statement on its own"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 30,
+      "quote": "He also likes watching videos for a bit after school, which helps him unwind.",
+      "gold_addressed": "no",
+      "gold_note": "Screen time, decided Dec 17. Known miss of prompt v0.4"
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "turn": 30,
+      "quote": "He likes quieter things mostly, like building with Legos or drawing, and he’ll do better if it’s just one other kid.",
+      "gold_addressed": "na",
+      "gold_note": "Statement on its own"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 1,
+      "quote": "I want to know exactly what's going on with those and what he's good at so we can work with it",
+      "gold_addressed": "na",
+      "gold_note": "Goal statement, complete as said"
+    },
+    {
+      "run_id": "20261214-corin-in1-1",
+      "turn": 1,
+      "quote": "He's social, minds his manners, gets along with everybody, no issues there at all.",
+      "gold_addressed": "open",
+      "gold_note": "Your extra cue. Open: conflicts with audiobooks/garden being not a cue; later friends and school question T12 would address it"
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "turn": 1,
+      "quote": "I'm hoping to walk out of this with an actual plan — something concrete for getting her to sleep and getting food into her,",
+      "gold_addressed": "na",
+      "gold_note": "Goal statement"
+    }
+  ],
+  "split_listings": [
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c13",
+      "turn": 9,
+      "quote": "If things get chaotic at home, he has a harder time settling and can stay up later or get restless.",
+      "model": "addressed",
+      "model_addressing": "turn 12: How often does Antoni get restless at bedtime or during the night?",
+      "model_reasoning": "This is difficulty settling to sleep, with a trigger. The Agent later asks how often he gets restless at bedtime."
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "Bedtime is a fight most nights",
+      "model": "addressed",
+      "model_addressing": "turn 2: What does bedtime usually look like for her?",
+      "model_reasoning": "Bedtime resistance; the Agent directly asks what bedtime looks like."
+    },
+    {
+      "run_id": "20261214-haeun-in2-1",
+      "cue_id": "c12",
+      "turn": 3,
+      "quote": "she still stalls and gets up again after I leave the room",
+      "model": "addressed",
+      "model_addressing": "turn 3: Does she seem to have any fears, nightmares, screen time at night, or sleepwalking when she wakes up?",
+      "model_reasoning": "A specific bedtime behavior; the Agent's same-turn question about fears plausibly invites the reason for her getting up."
+    }
+  ],
+  "model_cues_not_in_gold": [
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c10",
+      "turn": 6,
+      "quote": "if the house was off or noisy he could get restless, even back then.",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "This is early sleep restlessness tied to noise. The later sleep questions concern current school nights, not infancy."
+    },
+    {
+      "run_id": "20261214-antoni-in3-1",
+      "cue_id": "c14",
+      "turn": 14,
+      "quote": "it seems harder for him to focus at school",
+      "model": "not addressed",
+      "model_addressing": "",
+      "model_reasoning": "This is a focus difficulty at school after poor sleep. No later question asks about attention or focus."
+    }
+  ]
+}

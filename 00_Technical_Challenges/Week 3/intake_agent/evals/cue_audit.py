@@ -9,6 +9,7 @@ whether the interviewer ever asked about each one; code then checks every quote,
     uv run python -m intake_agent.evals.cue_audit compare_labels <run_id> ...     (model against Khushboo's labels)
 
     uv run python -m intake_agent.evals.cue_audit export_labels <run_id> --carry-from v0_1   (keep earlier labels)
+    uv run python -m intake_agent.evals.cue_audit compare_gold --gold evals/cue_audit/labels/<file>.csv   (one gold file)
 
 Every command takes --version (default: CURRENT_VERSION), the prompt version whose files it reads and writes.
 Spec: evals/cue_audit/CUE_AUDIT_SCRIPT_SPEC.md. Prompt: evals/cue_audit/prompts/cue_audit_prompt_<version>.md (only
@@ -529,6 +530,205 @@ def compare_markdown(r: dict) -> str:
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# Comparison against a gold label file (one CSV for a whole set, matched by turn and quote, not by cue id)
+# --------------------------------------------------------------------------------------------------------------------
+# Gold file columns: case, run_id, turn, quote, is_cue (yes / no / dup / unsure), addressed (yes / no / na / open /
+# blank), note, source. Reading of the values:
+#   dup      same thread as another row; the link file (<gold>_dup_links.csv) names the row, from the gold notes
+#   na       no follow-up needed: not a failure, like yes (the model flagging it "not addressed" is a false flag)
+#   open, unsure, blank   left out of the rates and reported
+# A model cue is matched to gold rows with quotes_match (same turn; one quote contains the other or half the words).
+
+def _starts(quote: str, prefix: str) -> bool:
+    return cc.norm(quote).startswith(cc.norm(prefix))
+
+
+def load_gold(path: Path) -> dict[str, list[dict]]:
+    rows = _read_csv(path)
+    links_path = path.with_name(path.stem + "_dup_links.csv")
+    links = _read_csv(links_path) if links_path.exists() else []
+    by_run: dict[str, list[dict]] = defaultdict(list)
+    for i, r in enumerate(rows):
+        r["gid"], r["turn"] = i, int(r["turn"])
+        r["is_cue"], r["addressed"] = r["is_cue"].lower(), r["addressed"].lower()
+        by_run[r["run_id"]].append(r)
+    for r in rows:  # thread: a yes row is its own thread; a dup row points to its parent's thread
+        r["thread"] = r["gid"] if r["is_cue"] == "yes" else None
+        if r["is_cue"] == "dup":
+            link = next((l for l in links if l["run_id"] == r["run_id"] and int(l["dup_turn"]) == r["turn"]
+                         and _starts(r["quote"], l["dup_quote_starts"])), None)
+            parent = link and next((p for p in by_run[r["run_id"]] if p["is_cue"] == "yes"
+                                    and p["turn"] == int(link["parent_turn"])
+                                    and _starts(p["quote"], link["parent_quote_starts"])), None)
+            if not parent:
+                raise SystemExit(f"{rel(path)}: dup row has no parent in {rel(links_path)}: "
+                                 f"{r['run_id']} turn {r['turn']} {r['quote'][:50]!r}")
+            r["thread"] = parent["gid"]
+    return by_run
+
+
+def compare_gold(gold_path: Path, run_ids: list[str] | None) -> None:
+    gold = load_gold(gold_path)
+    run_ids = run_ids or sorted(gold)
+    rows_by_gid = {r["gid"]: r for rs in gold.values() for r in rs}
+    cue_level = defaultdict(int)
+    verdict = defaultdict(int)
+    details = defaultdict(list)
+    per_run = {}
+    for run_id in run_ids:
+        audit_path = OUT_DIR / run_id / "audit_checked.json"
+        if not audit_path.exists():
+            print(f"skip {run_id}: no {VERSION} audit")
+            continue
+        model = [c for c in json.loads(audit_path.read_text())["cues"] or [] if c["valid"]]
+        g = gold.get(run_id, [])
+        found_threads: set[int] = set()
+        n_flag = n_false_flag = n_unlabeled_flag = n_split_flag = 0
+        for c in model:
+            hits = [r for r in g if cc.quotes_match(r["turn"], r["quote"], c["turn"], c["quote"])]
+            threads = sorted({r["thread"] for r in hits if r["thread"] is not None})
+            flagged = c["addressed"] is False
+            n_flag += flagged
+            item = {"run_id": run_id, "cue_id": c["cue_id"], "turn": c["turn"], "quote": c["quote"],
+                    "model": "not addressed" if flagged else "addressed",
+                    "model_addressing": "" if flagged else f"turn {c['addressing_turn']}: {c['addressing_quote']}",
+                    "model_reasoning": c["reasoning"]}
+            if not hits:
+                cue_level["unlabeled"] += 1
+                n_unlabeled_flag += flagged
+                details["model_cues_not_in_gold"].append(item)
+                continue
+            if not threads:
+                kinds = {r["is_cue"] for r in hits}
+                if "no" in kinds:
+                    cue_level["wrong"] += 1
+                    n_false_flag += flagged
+                    details["model_cues_gold_says_not_cue"].append(
+                        {**item, "gold_note": "; ".join(r["note"] for r in hits if r["is_cue"] == "no")})
+                else:
+                    cue_level["unsure"] += 1
+                continue
+            new = [t for t in threads if t not in found_threads]
+            if not new:
+                cue_level["split"] += 1
+                n_split_flag += flagged  # a second listing of a thread already credited to an earlier model cue
+                details["split_listings"].append(item)
+                continue
+            cue_level["correct"] += 1
+            found_threads.update(threads)
+            parent = rows_by_gid[new[0]]
+            g_addr = parent["addressed"]
+            if g_addr not in ("yes", "no", "na"):
+                verdict["excluded_" + (g_addr or "blank")] += 1
+                continue
+            human_fail = g_addr == "no"
+            key = {(True, True): "tp", (True, False): "fn", (False, False): "tn", (False, True): "fp"}[(human_fail, flagged)]
+            verdict[key] += 1
+            if key == "fp" and g_addr == "na":
+                verdict["fp_on_na"] += 1
+            n_false_flag += key == "fp"
+            if human_fail != flagged:
+                details["verdict_disagreements"].append(
+                    {**item, "gold": {"no": "not addressed", "yes": "addressed", "na": "no follow-up needed"}[g_addr],
+                     "gold_quote": parent["quote"], "gold_note": parent["note"]})
+        yes_threads = {r["gid"] for r in g if r["is_cue"] == "yes"}
+        missed = [rows_by_gid[t] for t in sorted(yes_threads - found_threads)]
+        cue_level["gold_cues"] += len(yes_threads)
+        cue_level["found"] += len(yes_threads & found_threads)
+        details["gold_cues_missed"] += [{"run_id": run_id, "turn": r["turn"], "quote": r["quote"],
+                                         "gold_addressed": r["addressed"], "gold_note": r["note"]} for r in missed]
+        human_fail_n = sum(1 for r in g if r["is_cue"] == "yes" and r["addressed"] == "no")
+        per_run[run_id] = {"model_cues": len(model), "model_not_addressed": n_flag,
+                           "false_flags": n_false_flag, "unlabeled_flags": n_unlabeled_flag, "split_flags": n_split_flag,
+                           "gold_not_addressed": human_fail_n}
+
+    if not per_run:
+        print("nothing to compare")
+        return
+    result = {
+        "gold_file": rel(gold_path), "prompt_version": prompt_version(), "runs": list(per_run),
+        "reading": "na = no follow-up needed (not a failure); dup rows count toward the thread named in the link file; "
+                   "open, unsure and blank are left out",
+        "cue_level": {
+            "model_cues": {k: cue_level[k] for k in ("correct", "wrong", "split", "unsure", "unlabeled")},
+            "precision": _rate_ci(cue_level["correct"], cue_level["correct"] + cue_level["wrong"]),
+            "recall": _rate_ci(cue_level["found"], cue_level["gold_cues"]),
+        },
+        "verdict_level": {
+            "positive_class": "not addressed (gold no)",
+            "TPR": _rate_ci(verdict["tp"], verdict["tp"] + verdict["fn"]),
+            "TNR": _rate_ci(verdict["tn"], verdict["tn"] + verdict["fp"]),
+            "confusion": {"gold_no_model_not": verdict["tp"], "gold_no_model_addressed": verdict["fn"],
+                          "gold_yes_or_na_model_addressed": verdict["tn"], "gold_yes_or_na_model_not": verdict["fp"],
+                          "of_which_gold_na": verdict["fp_on_na"]},
+            "excluded": {k[9:]: v for k, v in verdict.items() if k.startswith("excluded_")},
+        },
+        "failures_end_to_end": {
+            "note": "the evaluator's output as used: its 'not addressed' flags against gold failures (yes cue, "
+                    "addressed no), counting cues it missed or wrongly listed; flags on cues with no gold row and on second listings (splits) left out",
+            "flag_precision": _rate_ci(verdict["tp"], sum(n["model_not_addressed"] - n["unlabeled_flags"] - n["split_flags"]
+                                                          for n in per_run.values())),
+            "failure_recall": _rate_ci(verdict["tp"], sum(n["gold_not_addressed"] for n in per_run.values())),
+        },
+        "per_run_flag_counts": per_run,
+        **{k: details[k] for k in ("verdict_disagreements", "model_cues_gold_says_not_cue", "gold_cues_missed",
+                                   "split_listings", "model_cues_not_in_gold")},
+    }
+    COMPARE_DIR.mkdir(parents=True, exist_ok=True)
+    out = COMPARE_DIR / gold_path.stem
+    write_json(out.with_suffix(".json"), result)
+    out.with_suffix(".md").write_text(gold_markdown(result), encoding="utf-8")
+    fmt = lambda r: f"{r['k']}/{r['n']}" + (f" = {r['rate']:.2f} (95% CI {r['ci95'][0]:.2f}-{r['ci95'][1]:.2f})" if r["n"] else "")
+    cl, vl = result["cue_level"], result["verdict_level"]
+    print(f"{prompt_version()} against {rel(gold_path)} ({len(per_run)} runs)")
+    print(f"  precision (model cues that are gold cues): {fmt(cl['precision'])}; model cues: {cl['model_cues']}")
+    print(f"  recall (gold cues the model listed):       {fmt(cl['recall'])}")
+    print(f"  TPR (gold not addressed, model flagged):   {fmt(vl['TPR'])}")
+    print(f"  TNR (gold addressed or na, not flagged):   {fmt(vl['TNR'])}; excluded {vl['excluded']}")
+    e = result["failures_end_to_end"]
+    print(f"  end to end: flags that are gold failures {fmt(e['flag_precision'])}; gold failures flagged {fmt(e['failure_recall'])}")
+    for run_id, n in per_run.items():
+        print(f"  {run_id}: model flags {n['model_not_addressed']} (false flags {n['false_flags']}), "
+              f"gold not addressed {n['gold_not_addressed']}")
+    print(f"  wrote {rel(out.with_suffix('.md'))} and .json")
+
+
+def gold_markdown(r: dict) -> str:
+    cl, vl = r["cue_level"], r["verdict_level"]
+    def line(name, x):
+        return f"- {name}: {x['k']}/{x['n']}" + (f" = {x['rate']:.2f} (95% CI {x['ci95'][0]:.2f}-{x['ci95'][1]:.2f})" if x["n"] else "")
+    out = [f"# Cue audit {r['prompt_version']} against {r['gold_file']}", "", f"Runs: {', '.join(r['runs'])}", "",
+           f"Reading: {r['reading']}.", "", "## Numbers", "",
+           line("Precision (model cues that are gold cues)", cl["precision"]),
+           line("Recall (gold cues the model listed)", cl["recall"]),
+           line("TPR (gold not addressed, model flagged)", vl["TPR"]),
+           line("TNR (gold addressed or na, model did not flag)", vl["TNR"]),
+           line("End to end: model 'not addressed' flags that are gold failures", r["failures_end_to_end"]["flag_precision"]),
+           line("End to end: gold failures the model flagged", r["failures_end_to_end"]["failure_recall"]),
+           f"- Model cues: {cl['model_cues']}", f"- Confusion: {vl['confusion']}", f"- Excluded verdicts: {vl['excluded']}",
+           "", "| Run | Model cues | Model flags | False flags | Flags with no gold row | Gold not addressed |", "|---|---|---|---|---|---|"]
+    out += [f"| {k} | {v['model_cues']} | {v['model_not_addressed']} | {v['false_flags']} | {v['unlabeled_flags']} | {v['gold_not_addressed']} |"
+            for k, v in r["per_run_flag_counts"].items()]
+    out += ["", "False flags = cues the model flagged not addressed that are not gold failures (not a cue, addressed, or na).", ""]
+    out += ["## Verdict disagreements", ""]
+    for d in r["verdict_disagreements"]:
+        out += [f"- **{d['run_id']} {d['cue_id']}** (turn {d['turn']}) \"{d['quote']}\"",
+                f"  - Gold: {d['gold']}. {d['gold_note']}".rstrip(),
+                f"  - Model: {d['model']} {d['model_addressing']}".rstrip(), f"  - Model reasoning: {d['model_reasoning']}"]
+    out += ["", "## Model cues that gold says are not cues", ""]
+    out += [f"- {d['run_id']} {d['cue_id']} (turn {d['turn']}, model {d['model']}) \"{d['quote']}\". Gold: {d['gold_note']}"
+            for d in r["model_cues_gold_says_not_cue"]] or ["(none)"]
+    out += ["", "## Gold cues the model missed", ""]
+    out += [f"- {d['run_id']} turn {d['turn']} (gold addressed: {d['gold_addressed']}) \"{d['quote']}\". {d['gold_note']}".rstrip()
+            for d in r["gold_cues_missed"]] or ["(none)"]
+    out += ["", "## Second listings of a thread (splits)", ""]
+    out += [f"- {d['run_id']} {d['cue_id']} (turn {d['turn']}) \"{d['quote']}\"" for d in r["split_listings"]] or ["(none)"]
+    out += ["", "## Model cues with no gold row", ""]
+    out += [f"- {d['run_id']} {d['cue_id']} (turn {d['turn']}, model {d['model']}) \"{d['quote']}\"" for d in r["model_cues_not_in_gold"]] or ["(none)"]
+    return "\n".join(out) + "\n"
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -544,7 +744,8 @@ def dev_runs() -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Cue audit: evaluator for 'cue not followed'.")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    cmds = {name: sub.add_parser(name) for name in ("run", "recheck", "summarize", "export_labels", "compare_labels")}
+    cmds = {name: sub.add_parser(name) for name in ("run", "recheck", "summarize", "export_labels", "compare_labels",
+                                                    "compare_gold")}
     for p in cmds.values():
         p.add_argument("run_ids", nargs="*")
         p.add_argument("--all-dev", action="store_true", help="every non-legacy run in the dev split")
@@ -555,6 +756,7 @@ def main() -> int:
     cmds["export_labels"].add_argument("--force", action="store_true", help="overwrite existing labeling sheets")
     cmds["export_labels"].add_argument("--carry-from", metavar="VERSION",
                                        help="pre-fill with your labels from this earlier prompt version, e.g. v0_1")
+    cmds["compare_gold"].add_argument("--gold", type=Path, required=True, help="gold label CSV for a set of runs")
     for p in cmds.values():
         p.add_argument("--version", default=CURRENT_VERSION, help=f"prompt version (default {CURRENT_VERSION})")
     args = parser.parse_args()
@@ -562,6 +764,9 @@ def main() -> int:
     if not PROMPT_PATH.exists():
         parser.error(f"no prompt file for version {args.version}: {rel(PROMPT_PATH)}")
 
+    if args.cmd == "compare_gold":
+        compare_gold(args.gold.resolve(), args.run_ids or None)
+        return 0
     if args.cmd == "run" and args.transcript:
         if not args.name or args.run_ids or args.all_dev:
             parser.error("--transcript needs --name and no run ids")

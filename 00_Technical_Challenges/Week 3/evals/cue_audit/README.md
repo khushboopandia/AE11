@@ -45,6 +45,21 @@ that the new list lacks are moved to the extra-cues sheet. Check carried rows wh
 | v0_4 | **Finalized as the evaluator (Dec 17).** Run on the 3 dev runs. New step 3 in "How to work": drop a cue that only answers the question above it, only details a listed cue, or is complete as said. Aim: fewer false "not addressed" |
 | v0_5 | Tried, not adopted. Run on the 3 dev runs. Step 3 also keeps an answer that points to something clinically relevant not yet described (v0.4 dropped Haeun's screens and Corin's cousin) |
 
+## Gold labels (one file per set)
+
+`labels/gold_labels_dev_v1.csv` is the dev-set gold (Corin, Haeun, Antoni), the file the prompt was tuned against.
+It is matched to the model's cues by turn and quote, not by cue id, so it works for any prompt version:
+
+```bash
+uv run python -m intake_agent.evals.cue_audit compare_gold --gold evals/cue_audit/labels/gold_labels_dev_v1.csv --version v0_4
+```
+
+How its values are read: `dup` rows count toward the thread named in `gold_labels_dev_v1_dup_links.csv` (built from
+the gold notes); `na` means no follow-up was needed and counts as not a failure; `open`, `unsure` and blank are left
+out. Besides cue precision and recall and verdict TPR and TNR, it reports the end-to-end numbers that matter for the
+evaluator: how many of the model's "not addressed" flags are gold failures, and how many gold failures it flags.
+Output: `compare/<version>/gold_labels_dev_v1.md` and `.json`.
+
 ## Folders
 
 - `runs/<version>/<run_id>/`: `raw_output.json` (the first reply, unchanged), `raw_output_retry.json` (only if there was a
