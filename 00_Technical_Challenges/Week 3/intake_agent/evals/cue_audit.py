@@ -44,7 +44,7 @@ from . import cue_checks as cc
 MODEL = "claude-opus-5-5"
 EFFORT = "high"
 MAX_TOKENS = 64000
-CURRENT_VERSION = "v0_3"
+CURRENT_VERSION = "v0_4"
 EVAL_DIR = ROOT / "evals/cue_audit"
 LABEL_COLUMNS = ["run_id", "cue_id", "turn", "quote", "is_cue", "addressed", "addressing_turn", "addressing_quote",
                  "reason"]
