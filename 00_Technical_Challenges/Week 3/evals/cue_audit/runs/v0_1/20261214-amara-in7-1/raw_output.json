@@ -1,0 +1,149 @@
+```json
+{
+  "cues": [
+    {
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "She cries, like really cries, out of nowhere, and it can go on for over half an hour.",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Prolonged, unprovoked crying spells are a specific symptom. The agent immediately asked how often they happen.",
+      "addressed": true,
+      "addressing_turn": 1,
+      "addressing_quote": "How often are these crying spells happening these days?"
+    },
+    {
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "Amara just screamed and arched her back away from anyone who came near her, even the other babies.",
+      "area": "social_communication",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Distressed avoidance of people and other babies at playgroup is a specific behavior. The agent later asked whether it happens in other places.",
+      "addressed": true,
+      "addressing_turn": 8,
+      "addressing_quote": "Does Amara react this way around unfamiliar people or other babies in places besides playgroup?"
+    },
+    {
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "All the other babies her age are babbling, reaching for the other moms, crawling toward each other.",
+      "area": "speech_language",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "This implies Amara is behind peers in babbling, which the caregiver confirms in Turn 13. The Turn 7 question about how she shows wants is broad and could be answered without addressing babbling, and no question asks about her sounds or babbling directly.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    },
+    {
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "And it's gotten worse, not better, these last couple months.",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A recent worsening is a specific change. No question asks what has gotten worse or how it changed; the Turn 13 question about timing only prompted a repeat of it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    },
+    {
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "I'm honestly dreading leaving the house now because I never know which Amara is going to show up.",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "The caregiver describes a specific impact on her own life. The agent asked how the episodes affect day-to-day routines.",
+      "addressed": true,
+      "addressing_turn": 3,
+      "addressing_quote": "How are these episodes affecting your day-to-day routines with Amara?"
+    },
+    {
+      "cue_id": "c6",
+      "turn": 6,
+      "quote": "she can get upset fast if I hand her to someone else, even Malik sometimes if she’s already worked up",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "This is separation distress, even with her other parent. The agent moved to other triggers, and no later question returns to separation or being handed off.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    },
+    {
+      "cue_id": "c7",
+      "turn": 7,
+      "quote": "loud noise or too much going on seems to make her tense up and then she can tip into screaming",
+      "area": "sensory_processing",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "Specific reactions to noise and bright, busy places. The agent's next question moved to communication at home, and no later question asks about sensory reactions.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    },
+    {
+      "cue_id": "c8",
+      "turn": 8,
+      "quote": "She doesn’t really point or wave yet",
+      "area": "social_communication",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Absence of pointing and waving is a specific gesture finding. The agent's next question returned to reactions to strangers, and gestures were never asked about.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    },
+    {
+      "cue_id": "c9",
+      "turn": 13,
+      "quote": "I kept telling myself it was just her being sensitive",
+      "area": "referral_and_goals",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "This is the caregiver's own explanation of the difficulty. The agent asked why she sought help now, not about this explanation.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    },
+    {
+      "cue_id": "c10",
+      "turn": 19,
+      "quote": "She wakes up a couple times at night",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": true,
+      "reasoning": "Light sleep with night wakings is a specific sleep finding. The later question on what helps her settle at night plausibly invites detail on settling, though it may read as bedtime only.",
+      "addressed": true,
+      "addressing_turn": 23,
+      "addressing_quote": "What usually helps Amara settle at night?"
+    },
+    {
+      "cue_id": "c11",
+      "turn": 24,
+      "quote": "sometimes I’m so worn out I can’t do it alone",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Caregiver exhaustion and reliance on her partner are a specific circumstance. The agent moved to next-day behavior and never asked about her strain or supports.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null
+    }
+  ]
+}
+```

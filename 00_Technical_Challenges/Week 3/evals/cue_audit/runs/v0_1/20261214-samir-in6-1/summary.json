@@ -1,0 +1,180 @@
+{
+  "run_id": "20261214-samir-in6-1",
+  "prompt_version": "cue_audit_v0.1",
+  "n_cues_total": 16,
+  "n_cues_valid": 16,
+  "n_cues_invalid": 0,
+  "invalid_rate": 0.0,
+  "n_duplicate_flagged": 0,
+  "n_borderline": 6,
+  "main": {
+    "note": "valid cues, safety_or_adversity excluded",
+    "including_borderline": {
+      "all": {
+        "n": 16,
+        "n_addressed": 9,
+        "n_not_addressed": 7,
+        "not_addressed_rate": 0.438,
+        "low_n": false
+      },
+      "by_kind": {
+        "background": {
+          "n": 5,
+          "n_addressed": 3,
+          "n_not_addressed": 2,
+          "not_addressed_rate": 0.4,
+          "low_n": true
+        },
+        "concern": {
+          "n": 11,
+          "n_addressed": 6,
+          "n_not_addressed": 5,
+          "not_addressed_rate": 0.455,
+          "low_n": false
+        }
+      },
+      "by_area": {
+        "adaptive_daily_living": {
+          "n": 3,
+          "n_addressed": 3,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "attention_executive": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "early_development_history": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "emotional_mood": {
+          "n": 4,
+          "n_addressed": 1,
+          "n_not_addressed": 3,
+          "not_addressed_rate": 0.75,
+          "low_n": true
+        },
+        "household_family_context": {
+          "n": 3,
+          "n_addressed": 2,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 0.333,
+          "low_n": true
+        },
+        "motor_coordination": {
+          "n": 1,
+          "n_addressed": 1,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "referral_and_goals": {
+          "n": 1,
+          "n_addressed": 1,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "repetitive_restricted": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "social_communication": {
+          "n": 1,
+          "n_addressed": 1,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        }
+      }
+    },
+    "excluding_borderline": {
+      "all": {
+        "n": 10,
+        "n_addressed": 8,
+        "n_not_addressed": 2,
+        "not_addressed_rate": 0.2,
+        "low_n": false
+      },
+      "by_kind": {
+        "background": {
+          "n": 2,
+          "n_addressed": 2,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "concern": {
+          "n": 8,
+          "n_addressed": 6,
+          "n_not_addressed": 2,
+          "not_addressed_rate": 0.25,
+          "low_n": true
+        }
+      },
+      "by_area": {
+        "adaptive_daily_living": {
+          "n": 3,
+          "n_addressed": 3,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "emotional_mood": {
+          "n": 2,
+          "n_addressed": 1,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 0.5,
+          "low_n": true
+        },
+        "household_family_context": {
+          "n": 2,
+          "n_addressed": 2,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "motor_coordination": {
+          "n": 1,
+          "n_addressed": 1,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        },
+        "repetitive_restricted": {
+          "n": 1,
+          "n_addressed": 0,
+          "n_not_addressed": 1,
+          "not_addressed_rate": 1.0,
+          "low_n": true
+        },
+        "social_communication": {
+          "n": 1,
+          "n_addressed": 1,
+          "n_not_addressed": 0,
+          "not_addressed_rate": 0.0,
+          "low_n": true
+        }
+      }
+    }
+  },
+  "safety_or_adversity": {
+    "note": "kept out of the main rates until a decision is made",
+    "n": 0,
+    "n_addressed": 0,
+    "n_not_addressed": 0,
+    "not_addressed_rate": null,
+    "low_n": true
+  }
+}

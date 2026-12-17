@@ -1,0 +1,39 @@
+{
+  "run_id": "20261214-haeun-in2-1",
+  "child": "haeun",
+  "input_number": 2,
+  "split": "dev",
+  "date": "2026-12-16T20:31:42+00:00",
+  "code_version": "v1-error-analysis-2-ga4665bb",
+  "prompt_version": "cue_audit_v0.1",
+  "prompt_path": "evals/cue_audit/prompts/cue_audit_prompt_v0_1.md",
+  "prompt_file_sha256": "4e149ea32b4bef806b4517cc483e8faee3cd8439faeb204c9588adf8703e758f",
+  "prompt_text_sha256": "b877dfc05e6190d055b0c2a85162fa43924ccd2b7c1fa8ef6cd3f6098d48008a",
+  "transcript_path": "runs/20261214-haeun-in2-1/transcript_plain.md",
+  "transcript_sha256": "b998dc956dd271d3979580d474cd37f6fb6f9c6d2005ad60352981691b3f588f",
+  "model_requested": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": "adaptive",
+  "max_tokens": 64000,
+  "temperature": null,
+  "sampling": "model default (temperature is not accepted by this model)",
+  "attempts": [
+    {
+      "meta": {
+        "message_id": "msg_011Ci63E9wfFeanNGkzWkg3E",
+        "model_served": "claude-opus-5-5",
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 2061,
+          "output_tokens": 5589,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 3434
+        }
+      },
+      "call_error": null,
+      "parse_error": null,
+      "n_cues": 15,
+      "n_invalid": 0
+    }
+  ]
+}

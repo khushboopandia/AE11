@@ -1,0 +1,420 @@
+{
+  "run_id": "20261214-haeun-in2-1",
+  "prompt_version": "cue_audit_v0.1",
+  "attempt_used": 1,
+  "retried": false,
+  "parse_error": null,
+  "first_attempt": null,
+  "cues": [
+    {
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "Dr. Alvarez referred us for an evaluation of Haeun's sleep issues",
+      "area": "referral_and_goals",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A named referrer and reason for referral; no later question asks who Dr. Alvarez is or what prompted the referral.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 1,
+          "question": "About how many hours does she usually sleep on a school night?",
+          "shared": [
+            "sleep"
+          ]
+        },
+        {
+          "turn": 11,
+          "question": "Has anyone else in the family ever had sleep trouble like this?",
+          "shared": [
+            "sleep"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "we're moving this summer",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "An upcoming household change. The Turn 10 question explicitly sets the move aside ('besides the move') and does not invite more about it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "Bedtime is a fight most nights, she wakes up multiple times through the night",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Specific sleep difficulties; the agent immediately asks how many hours she sleeps, then asks about bedtime in Turn 2.",
+      "addressed": true,
+      "addressing_turn": 1,
+      "addressing_quote": "About how many hours does she usually sleep on a school night?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "by mid-morning she's running on fumes",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Daytime sleepiness; the agent asks how the tiredness affects her during the day in Turn 4.",
+      "addressed": true,
+      "addressing_turn": 4,
+      "addressing_quote": "How does her tiredness affect her during the day?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "She skips breakfast almost every day because she's too wiped out to even be hungry",
+      "area": "adaptive_daily_living",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A current eating difficulty, also noted at lunch by teachers. The only feeding question (Turn 7) is about infancy, not current eating.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 4,
+          "question": "How does her tiredness affect her during the day?",
+          "shared": [
+            "day"
+          ]
+        },
+        {
+          "turn": 9,
+          "question": "What does a typical good day look like for Haeun?",
+          "shared": [
+            "day"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c6",
+      "turn": 1,
+      "quote": "dinner turns into a meltdown because she's overtired",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Recurrent dinner meltdowns; no question asks what these look like or how they are handled.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c7",
+      "turn": 1,
+      "quote": "gets set off by smells or textures of food",
+      "area": "sensory_processing",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "A specific sensitivity to food smells and textures; never asked about.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c8",
+      "turn": 1,
+      "quote": "at her aunt's on weekends",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "A named relative involved in weekend care; no question asks about the aunt's role or the care arrangement.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c9",
+      "turn": 1,
+      "quote": "I'm hoping to walk out of this with an actual plan",
+      "area": "referral_and_goals",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "The caregiver states her goal for the evaluation; no question explores what kind of plan she hopes for.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c10",
+      "turn": 1,
+      "quote": "I've been handling this solo since she was a baby",
+      "area": "household_family_context",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "Single caregiving and caregiver strain; no question asks about her supports or who else is in the home.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 7,
+          "question": "What was she like as a baby in terms of feeding and soothing?",
+          "shared": [
+            "baby"
+          ]
+        },
+        {
+          "turn": 8,
+          "question": "Was she generally easy or hard to comfort as a baby?",
+          "shared": [
+            "baby"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c11",
+      "turn": 4,
+      "quote": "She does sometimes say she had a bad dream",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "Reported bad dreams, given in answer to the nightmares question; no follow-up on content or frequency.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c12",
+      "turn": 4,
+      "quote": "We’ve tried cutting back screens in the evening too",
+      "area": "sleep",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "A tried intervention with partial effect; the agent moves on to daytime effects and never asks what else was tried.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c13",
+      "turn": 5,
+      "quote": "her head hurts",
+      "area": "medical_health",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "A physical symptom (headaches); the agent shifts to pregnancy and never asks about the headaches.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c14",
+      "turn": 5,
+      "quote": "she’s a lot less cheerful and patient on the bad days",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "A mood change on poor-sleep days; no question asks about irritability or mood.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 9,
+          "question": "What does a typical good day look like for Haeun?",
+          "shared": [
+            "day"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c15",
+      "turn": 8,
+      "quote": "I know she was a little fussy sometimes",
+      "area": "early_development_history",
+      "kind": "background",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "Early fussiness and difficulty settling; the agent's next question asks whether she was easy or hard to comfort as a baby.",
+      "addressed": true,
+      "addressing_turn": 8,
+      "addressing_quote": "Was she generally easy or hard to comfort as a baby?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    }
+  ]
+}

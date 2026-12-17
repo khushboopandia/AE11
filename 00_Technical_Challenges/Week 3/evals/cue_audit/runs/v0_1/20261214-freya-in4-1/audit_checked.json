@@ -1,0 +1,356 @@
+{
+  "run_id": "20261214-freya-in4-1",
+  "prompt_version": "cue_audit_v0.1",
+  "attempt_used": 1,
+  "retried": false,
+  "parse_error": null,
+  "first_attempt": null,
+  "cues": [
+    {
+      "cue_id": "c1",
+      "turn": 1,
+      "quote": "at her last well-child visit our pediatrician flagged some concerns on a screening questionnaire about impulsivity and disorganization and recommended a full evaluation",
+      "area": "referral_and_goals",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "The caregiver named a referral source and a screening result. No later question asks about the pediatrician's screening or what it found.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c2",
+      "turn": 1,
+      "quote": "her school counselor reached out because Freya started failing math",
+      "area": "learning_academic",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is a specific academic difficulty. In Turn 3 the agent asks directly about when the math trouble started.",
+      "addressed": true,
+      "addressing_turn": 3,
+      "addressing_quote": "When did you first notice the math trouble specifically?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c3",
+      "turn": 1,
+      "quote": "she forgets to turn in homework even when it's done, loses track of her materials constantly",
+      "area": "attention_executive",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "These are specific organization behaviors. The Turn 2 question about what has been tried to keep her organized and on top of schoolwork follows up on them.",
+      "addressed": true,
+      "addressing_turn": 2,
+      "addressing_quote": "What have you tried so far to help her stay organized and on top of schoolwork?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c4",
+      "turn": 1,
+      "quote": "can't seem to plan ahead for anything longer-term like a project with multiple steps",
+      "area": "attention_executive",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is a specific planning difficulty. The agent's Turn 1 question asks for Freya's own view of these planning problems.",
+      "addressed": true,
+      "addressing_turn": 1,
+      "addressing_quote": "What does Freya say about these attention and planning problems herself?",
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": true,
+        "order_ok": true
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false
+    },
+    {
+      "cue_id": "c5",
+      "turn": 1,
+      "quote": "when teachers test her directly, she clearly knows the material",
+      "area": "learning_academic",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "This is a specific gap between knowing the material and how she performs. No question explores this discrepancy.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c6",
+      "turn": 1,
+      "quote": "My wife and I noticed similar things back in kindergarten — impulsive, scattered behavior.",
+      "area": "early_development_history",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "The caregiver gave a specific onset in kindergarten. The Turn 9 temperament question is about early years generally and does not plainly invite more on the kindergarten behavior, so it is judged not addressed.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c7",
+      "turn": 1,
+      "quote": "she does noticeably better in structured settings — piano lessons, her martial arts class — where there's a routine and someone directing her",
+      "area": "attention_executive",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is a specific pattern of what helps versus unstructured time. No question asks about it; the hard-day and strengths questions do not target it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c8",
+      "turn": 1,
+      "quote": "there's a family history of a neurological condition",
+      "area": "family_history",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "The caregiver named a family history. The agent never asks which relative or what condition.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c9",
+      "turn": 1,
+      "quote": "we'd already gone down the road of seeing a geneticist and a pediatric neurologist, and they ordered an EEG, which came back normal",
+      "area": "prior_evaluations",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "These are named prior evaluations. No question follows up on the geneticist, the neurologist, or their findings.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c10",
+      "turn": 2,
+      "quote": "Lately she's also been saying it's embarrassing and that she feels stupid about math",
+      "area": "emotional_mood",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": true,
+      "reasoning": "This is a specific self-esteem statement. The Turn 13 mood question is a general screen that could be fully answered without saying more about this, so it is judged not addressed.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 3,
+          "question": "When did you first notice the math trouble specifically?",
+          "shared": [
+            "math"
+          ]
+        },
+        {
+          "turn": 11,
+          "question": "How has Freya been sleeping lately?",
+          "shared": [
+            "late"
+          ]
+        },
+        {
+          "turn": 13,
+          "question": "Is there anything going on lately with Freya's mood, worries, or any big stress at home or school?",
+          "shared": [
+            "late"
+          ]
+        },
+        {
+          "turn": 17,
+          "question": "What does Freya really enjoy doing or feel proud of?",
+          "shared": [
+            "feel"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c11",
+      "turn": 3,
+      "quote": "Those help for a week or so, then she stops using them unless we keep pushing",
+      "area": "attention_executive",
+      "kind": "concern",
+      "volunteered": false,
+      "borderline": false,
+      "reasoning": "This is a specific result of strategies tried. The agent only reflects on it in a statement and then moves to the math timeline.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": [
+        {
+          "turn": 16,
+          "question": "Has Freya ever had tutoring, therapy, or any other help for these school or organization problems?",
+          "shared": [
+            "help"
+          ]
+        }
+      ]
+    },
+    {
+      "cue_id": "c12",
+      "turn": 11,
+      "quote": "she can be impulsive in conversation and blurt things out without meaning to be rude",
+      "area": "social_communication",
+      "kind": "concern",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is a specific social behavior. The agent says she is doing well socially and moves to sleep without asking about it.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    },
+    {
+      "cue_id": "c13",
+      "turn": 15,
+      "quote": "the counselor did suggest meeting with us",
+      "area": "school_and_services",
+      "kind": "background",
+      "volunteered": true,
+      "borderline": false,
+      "reasoning": "This is a specific school contact. The next question asks about a 504 plan or IEP, a different thread, and the counselor meeting is never followed up.",
+      "addressed": false,
+      "addressing_turn": null,
+      "addressing_quote": null,
+      "checks": {
+        "schema_ok": true,
+        "cue_quote_ok": true,
+        "addressing_fields_ok": true,
+        "question_quote_ok": null,
+        "order_ok": null
+      },
+      "valid": true,
+      "failures": [],
+      "duplicate_flag": false,
+      "possible_covers": []
+    }
+  ]
+}
