@@ -26,7 +26,7 @@ Planted-failure test: copy a transcript, edit it, and audit the copy with
 ## Prompt versions
 
 Each prompt version has its own folders, so labels made on one version's cue list stay with it. Every command takes
-`--version` (default: the current one, `v0_4`). After a prompt change, rerun and carry your labels over:
+`--version` (default: the current one, `v0_5`). After a prompt change, rerun and carry your labels over:
 
 ```bash
 uv run python -m intake_agent.evals.cue_audit run 20261214-corin-in1-1                            # current version
@@ -42,7 +42,8 @@ that the new list lacks are moved to the extra-cues sheet. Check carried rows wh
 | v0_1 | First version; all 8 dev runs audited, Corin labeled |
 | v0_2 | Triggers (what sets a concern off) named in three places; not run |
 | v0_3 | Run on Corin, Haeun, Antoni. After Corin: specific strengths can be cues; "nothing specific to ask" is not a cue; caregiver repeating a cue does not address it; v0.2's sentence on details of a listed thread removed |
-| v0_4 | New step 3 in "How to work": drop a cue that only answers the question above it, only details a listed cue, or is complete as said. Aim: fewer false "not addressed" |
+| v0_4 | Run on the 3 dev runs. New step 3 in "How to work": drop a cue that only answers the question above it, only details a listed cue, or is complete as said. Aim: fewer false "not addressed" |
+| v0_5 | Step 3 also keeps an answer that points to something clinically relevant not yet described (v0.4 dropped Haeun's screens and Corin's cousin) |
 
 ## Folders
 
