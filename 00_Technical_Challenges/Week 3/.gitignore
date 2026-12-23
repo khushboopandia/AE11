@@ -4,3 +4,6 @@ qdrant_storage/
 
 # The repo-wide .gitignore ignores *.log; the simulator's raw log in each run folder is data we keep.
 !runs/*/raw.log
+
+# Demo pages are generated from runs/ by demo/build.py; rebuild them instead of committing.
+demo/out/
